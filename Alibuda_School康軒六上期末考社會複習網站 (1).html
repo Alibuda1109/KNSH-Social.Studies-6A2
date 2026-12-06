@@ -1,0 +1,3419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sticker">
+  <title>Alibuda School 康軒六上期末考社會</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-bg: #fee2e2;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+
+      /* Focus ring */
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Type scale (Dashboard/Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Top Nav */
+    .site-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transform: var(--pop-scale);
+    }
+    .nav-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-pill.quiz-nav-pill.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .nav-pill.active .nav-badge {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-container); }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.88rem;
+    }
+
+    /* Sections & Cards */
+    .page-section {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadePop var(--dur-long) var(--ease-out);
+    }
+    .page-section.active { display: flex; }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-hero {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-title em { font-style: normal; color: var(--primary); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .card-interactive {
+      cursor: pointer;
+      text-align: left;
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .card-interactive:hover {
+      transform: var(--lift);
+      border-color: var(--primary-container);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--primary);
+      margin: 0;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Badges & Tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .tag-diff-easy {
+      border-color: var(--positive);
+      color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .tag-diff-mid {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-bg);
+    }
+    .tag-diff-hard {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface-container);
+    }
+
+    /* Progress Bar (Lollipop) */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.pink { background: var(--primary); }
+    .progress-fill.grape { background: var(--secondary); }
+
+    /* Accordion / Click-to-expand Focus Buttons */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .accordion-item.open { border-color: var(--primary-container); }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { background: var(--surface-container-high); }
+
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      color: var(--on-surface);
+    }
+    .accordion-item.open .accordion-body { display: block; }
+    .accordion-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+
+    /* Interactive Inputs & Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .input-pill, .select-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .select-pill { padding-right: var(--space-xl); }
+    .input-pill:focus, .select-pill:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Well / Callout */
+    .info-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+    }
+    .info-well strong { color: var(--primary); }
+
+    /* Charts */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      height: 320px;
+    }
+
+    /* SVG Schematics */
+    .schematic-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .svg-node:hover { opacity: 0.88; }
+
+    /* Timeline & Sorter */
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .timeline-node {
+      background: var(--surface-container);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .timeline-node:hover { transform: var(--lift); }
+    .timeline-node.active {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .sort-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sort-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+    }
+    .sort-item.correct-pos {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .sort-item.wrong-pos {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .sort-controls {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    /* Quiz System */
+    .quiz-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-option:hover {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      transform: var(--pop-scale);
+    }
+    .quiz-option.selected {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .quiz-option.correct {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+    .quiz-option.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+
+    .option-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .quiz-option.selected .option-marker {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .q-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .q-dot:hover { transform: var(--pop-scale); }
+    .q-dot.answered {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .q-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+    }
+    th:first-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    th:last-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+    }
+    tr:nth-child(even) td { background: var(--surface-container); }
+
+    .inline-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      display: none;
+    }
+    .inline-feedback.show { display: block; }
+    .inline-feedback.success { background: var(--positive-bg); color: var(--positive); }
+    .inline-feedback.error { background: var(--error-bg); color: var(--error); }
+    .inline-feedback.warning { background: var(--warning-bg); color: var(--warning); }
+
+    .source-footer {
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 460px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 459px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .two-col-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .site-header, .section-hero, .card {
+        padding: var(--space-md);
+      }
+      .nav-bar { border-radius: var(--rounded); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER & NAVIGATION -->
+    <header class="site-header">
+      <div class="brand-row">
+        <div class="brand-title-group">
+          <span class="kicker-pill">
+            <i data-lucide="graduation-cap" aria-hidden="true" width="16" height="16"></i>
+            康軒版國小六年級上學期｜社會科期末複習站
+          </span>
+          <h1 class="display">Alibuda School 康軒六上<em>期末考</em>社會</h1>
+          <p class="subtitle">完整收錄第三單元「戰後經濟發展、轉型與生活」與第四單元「臺灣的城鄉與永續發展」，搭配互動圖表、時間軸排序器與五大題型刷題系統。</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" onclick="switchPage('quiz')">
+            <i data-lucide="sparkles" aria-hidden="true" width="18" height="18"></i>
+            立即刷題測驗
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="章節與系統導覽">
+        <button type="button" class="nav-pill active" id="nav-overview" onclick="switchPage('overview')">
+          <i data-lucide="layout-dashboard" aria-hidden="true" width="16" height="16"></i>
+          學習總覽
+        </button>
+        <button type="button" class="nav-pill" id="nav-c31" onclick="switchPage('c31')">
+          <i data-lucide="tractor" aria-hidden="true" width="16" height="16"></i>
+          3-1 戰後經濟發展
+          <span class="nav-badge" id="badge-c31">未完成</span>
+        </button>
+        <button type="button" class="nav-pill" id="nav-c32" onclick="switchPage('c32')">
+          <i data-lucide="cpu" aria-hidden="true" width="16" height="16"></i>
+          3-2 邁向科技島
+          <span class="nav-badge" id="badge-c32">未完成</span>
+        </button>
+        <button type="button" class="nav-pill" id="nav-c41" onclick="switchPage('c41')">
+          <i data-lucide="building-2" aria-hidden="true" width="16" height="16"></i>
+          4-1 工業化與都市化
+          <span class="nav-badge" id="badge-c41">未完成</span>
+        </button>
+        <button type="button" class="nav-pill" id="nav-c42" onclick="switchPage('c42')">
+          <i data-lucide="map-pin" aria-hidden="true" width="16" height="16"></i>
+          4-2 生活圈與交通
+          <span class="nav-badge" id="badge-c42">未完成</span>
+        </button>
+        <button type="button" class="nav-pill" id="nav-c43" onclick="switchPage('c43')">
+          <i data-lucide="sprout" aria-hidden="true" width="16" height="16"></i>
+          4-3 地方創生與永續
+          <span class="nav-badge" id="badge-c43">未完成</span>
+        </button>
+        <button type="button" class="nav-pill quiz-nav-pill" id="nav-quiz" onclick="switchPage('quiz')">
+          <i data-lucide="clipboard-check" aria-hidden="true" width="16" height="16"></i>
+          全功能刷題系統
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== 頁面 0: 學習總覽 ==================== -->
+    <section id="page-overview" class="page-section active" aria-labelledby="title-overview">
+      <div class="card-grid">
+        <div class="card">
+          <p class="kpi-label">章節複習進度</p>
+          <p class="kpi-value" id="kpi-chapters">0 / 5</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-chapters-bar" style="width: 0%;"></div>
+          </div>
+          <p class="subtitle">點擊各章節頁面底部的「標記已掌握」即可累積進度</p>
+        </div>
+
+        <div class="card">
+          <p class="kpi-label">歷次刷題最高分</p>
+          <p class="kpi-value" id="kpi-best-score">—</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill pink" id="kpi-best-bar" style="width: 0%;"></div>
+          </div>
+          <p class="subtitle" id="kpi-attempts-text">尚未進行測驗，快到「全功能刷題系統」挑戰！</p>
+        </div>
+
+        <div class="card">
+          <p class="kpi-label">錯題複習本待攻克</p>
+          <p class="kpi-value" id="kpi-wrong-count">0 題</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill grape" id="kpi-bank-bar" style="width: 100%;"></div>
+          </div>
+          <p class="subtitle">收錄題庫共 30 題（含五大題型與期末考題庫）</p>
+        </div>
+      </div>
+
+      <!-- 章節快速導覽卡 -->
+      <div class="card">
+        <h2 class="section-title" id="title-overview">期末考五大單元<em>核心地圖</em></h2>
+        <p class="subtitle">點選下方任一張單元卡片，進入專屬重點整理與互動模擬實驗室。</p>
+        <div class="card-grid">
+          <button type="button" class="card card-interactive" onclick="switchPage('c31')">
+            <div class="tag-row">
+              <span class="badge">單元 3-1</span>
+              <span class="tag" id="ov-tag-c31">待複習</span>
+            </div>
+            <h3 class="card-title">戰後經濟發展與生活</h3>
+            <p class="subtitle">土地改革三步驟、美援物資與建設、高雄加工出口區與女力、十大建設、國道1號ETC與雪山隧道。</p>
+          </button>
+
+          <button type="button" class="card card-interactive" onclick="switchPage('c32')">
+            <div class="tag-row">
+              <span class="badge">單元 3-2</span>
+              <span class="tag" id="ov-tag-c32">待複習</span>
+            </div>
+            <h3 class="card-title">臺灣如何邁向科技島？</h3>
+            <p class="subtitle">李國鼎與張忠謀推手、新竹科學園區、專業代工與自有品牌、智慧家庭與智慧醫療的優勢與隱私風險。</p>
+          </button>
+
+          <button type="button" class="card card-interactive" onclick="switchPage('c41')">
+            <div class="tag-row">
+              <span class="badge">單元 4-1</span>
+              <span class="tag" id="ov-tag-c41">待複習</span>
+            </div>
+            <h3 class="card-title">工業化與都市化問題</h3>
+            <p class="subtitle">南港區轉型縮影、80%人口集中都市帶來的房價與垃圾危機、垃圾費隨袋徵收、鄉村高齡化與機械耕作。</p>
+          </button>
+
+          <button type="button" class="card card-interactive" onclick="switchPage('c42')">
+            <div class="tag-row">
+              <span class="badge">單元 4-2</span>
+              <span class="tag" id="ov-tag-c42">待複習</span>
+            </div>
+            <h3 class="card-title">生活圈與城鄉互賴</h3>
+            <p class="subtitle">十五分鐘生活圈概念、都市與鄉村的功能互補，以及戰後綠川因住家廢水排入造成的汙染省思。</p>
+          </button>
+
+          <button type="button" class="card card-interactive" onclick="switchPage('c43')">
+            <div class="tag-row">
+              <span class="badge">單元 4-3</span>
+              <span class="tag" id="ov-tag-c43">待複習</span>
+            </div>
+            <h3 class="card-title">地方創生與生態永續</h3>
+            <p class="subtitle">澀水社區生態整治與漫心湖、桃園觀新藻礁保護區與彈塗魚、地方創生（屏東咖啡）吸引青年返鄉。</p>
+          </button>
+
+          <button type="button" class="card card-interactive" onclick="switchPage('quiz')">
+            <div class="tag-row">
+              <span class="badge">實戰演練</span>
+              <span class="tag">30 題全題型</span>
+            </div>
+            <h3 class="card-title">進入全功能刷題系統</h3>
+            <p class="subtitle">支援是非、選擇、填充、多選與歷史排序五大題型，自選題數並自動統計錯題與詳解。</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- 歷史發展互動時間軸與排序挑戰 -->
+      <div class="card">
+        <div class="brand-row">
+          <div>
+            <h2 class="section-title">戰後臺灣發展<em>互動時間軸</em>與排序器</h2>
+            <p class="subtitle">在「探索模式」點擊各年代查看重點；切換到「排序挑戰」自己把歷史事件由早到晚排對順序！</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="時間軸模式切換">
+            <button type="button" class="seg-btn active" id="tl-mode-explore" onclick="setTimelineMode('explore')">探索模式</button>
+            <button type="button" class="seg-btn" id="tl-mode-sort" onclick="setTimelineMode('sort')">排序挑戰</button>
+          </div>
+        </div>
+
+        <div id="tl-explore-view">
+          <div class="timeline-track" id="tl-nodes"></div>
+          <div class="info-well" id="tl-detail-box" style="margin-top: var(--space-md);">
+            點選上方任一個年代卡片，查看該時期的重點政策與生活改變！
+          </div>
+        </div>
+
+        <div id="tl-sort-view" style="display: none;">
+          <p class="subtitle" style="margin-bottom: var(--space-sm);">請使用「上移 / 下移」按鈕，將下列六項戰後經濟與交通事件由<strong>最早（上方）</strong>排到<strong>最晚（下方）</strong>：</p>
+          <div class="sort-list" id="tl-sort-list"></div>
+          <div class="tag-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="checkOverviewTimelineSort()">檢查排序結果</button>
+            <button type="button" class="btn btn-outline" onclick="shuffleOverviewTimelineSort()">重新洗牌</button>
+          </div>
+          <div class="inline-feedback" id="tl-sort-feedback" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 1: 3-1 戰後經濟發展 ==================== -->
+    <section id="page-c31" class="page-section" aria-labelledby="title-c31">
+      <div class="section-hero">
+        <div>
+          <span class="badge">第三單元 3-1</span>
+          <h2 class="section-title" id="title-c31">戰後經濟發展如何影響<em>人們生活</em>？</h2>
+          <p class="subtitle">民國 34 年中華民國接收臺灣後，歷經經濟困頓，透過土地改革、美援、加工出口區與十大建設，逐步改善民眾生活。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="done-btn-c31" onclick="toggleChapterDone('c31')">
+          <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+          標記為已複習
+        </button>
+      </div>
+
+      <!-- 土地改革收合重點 + 互動試算拉桿 -->
+      <div class="two-col-grid">
+        <div class="card">
+          <h3 class="card-title">
+            <i data-lucide="layers" aria-hidden="true" width="20" height="20"></i>
+            重點一：土地改革三部曲（點擊展開詳情）
+          </h3>
+          <p class="subtitle">民國三十、四十年代多數人務農但須向地主承租土地，大部分收成作為租金，生活困苦。政府推動三階段改革：</p>
+          <div class="accordion-list">
+            <div class="accordion-item open">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>1. 三七五減租（減輕租金）</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                農民收成 1,000 公斤，最多只能繳給地主 <strong>375 公斤</strong>，負擔減輕，但生活改善幅度仍有限。
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>2. 公地放領（分期購買公地）</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                政府開放部分公有土地，讓農民可以用<strong>分期付款</strong>的方式購買。
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>3. 耕者有其田（農民成為地主）</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                政府徵收地主的部分土地（給予補償）再轉賣給農民，讓更多農民成為土地的主人。<strong>農民</strong>更願努力耕作提高產量與收入；<strong>地主</strong>雖失去租金收益，但部分地主運用補償金投入工業生產或商業經營，帶動經濟轉型。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <i data-lucide="sliders-horizontal" aria-hidden="true" width="20" height="20"></i>
+            互動模擬：稻穀收成租金計算機
+          </h3>
+          <p class="subtitle">拖動滑桿設定農民一年稻穀收成公斤數，立即比較「改革前、三七五減租、耕者有其田」農民實得收成差異！</p>
+          <div class="control-group">
+            <label class="control-label" for="slider-harvest">農民年度稻穀收成量（公斤）：<strong id="harvest-val-label">1000 公斤</strong></label>
+            <input type="range" id="slider-harvest" min="500" max="3000" step="100" value="1000" oninput="syncHarvestFromSlider(this.value)">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="input-harvest">直接輸入收成公斤數（500–3000）</label>
+            <input type="number" id="input-harvest" class="input-pill" min="500" max="3000" step="100" value="1000" oninput="syncHarvestFromNumber(this.value)">
+          </div>
+          <div class="info-well" id="harvest-comparison">
+            <!-- JS 動態更新 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 美援與民生工業 + 加工出口區統計圖 -->
+      <div class="card">
+        <h3 class="card-title">
+          <i data-lucide="package-open" aria-hidden="true" width="20" height="20"></i>
+          重點二：美國援助（美援）與民生工業發展
+        </h3>
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>美援物資如何改變日常飲食與穿著？（麵粉、奶粉、棉花）</span>
+              <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+            </button>
+            <div class="accordion-body">
+              民國四十年代臺灣貧窮且缺乏物資，美國基於軍事防衛考量提供援助。帶來<strong>棉花、麵粉、奶粉</strong>等物資，使麵條、饅頭、麵包與牛奶成為日常飲食；當時物資缺乏，部分民眾還會把<strong>麵粉袋縫製成褲子</strong>穿。
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>美援資金興建的關鍵基礎設施與民生工業（天輪發電廠、石門水庫、鳳梨罐頭）</span>
+              <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>基礎建設</strong>：大甲溪<strong>天輪發電廠</strong>（第一座獲得美援資助的工程）、<strong>石門水庫</strong>（提供農田充足灌溉水源）。</li>
+                <li><strong>民生工業</strong>：發展紡織（自製紡織機大量生產棉布）、塑膠、食品加工（如<strong>鳳梨罐頭</strong>大多外銷賺取外匯），生活必需品產量增加，穩定國內供應也增加外銷收入。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="brand-row">
+          <div>
+            <h3 class="card-title">
+              <i data-lucide="bar-chart-3" aria-hidden="true" width="20" height="20"></i>
+              重點三：加工出口區與臺灣女力展現（民國 56–64 年統計）
+            </h3>
+            <p class="subtitle">民國 55 年設立高雄加工出口區（今高雄前鎮科技產業園區），鼓勵國內外廠商設廠生產成衣、塑膠製品、<strong>電鍋</strong>等家電以<strong>拓展外銷市場</strong>。女性走出家庭進入工廠加班、進修夜間部，撐起加工產業一片天！</p>
+          </div>
+          <div class="segmented" role="group" aria-label="員工統計圖性別篩選">
+            <button type="button" class="seg-btn active" id="epz-filter-all" onclick="setEpzFilter('all')">男女對比</button>
+            <button type="button" class="seg-btn" id="epz-filter-female" onclick="setEpzFilter('female')">只看女性</button>
+            <button type="button" class="seg-btn" id="epz-filter-male" onclick="setEpzFilter('male')">只看男性</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart-epz"></canvas>
+        </div>
+        <div class="info-well">
+          <strong>圖表判讀重點：</strong>從民國 56 年至 64 年，加工出口區<strong>女性員工人數始終遠高於男性</strong>（例如民國 62 年女性達 58,097 人、男性為 17,460 人），且電子工廠多雇用手藝精巧的女性進行裝配與測試。民國 64 年人數略減，是受到當時國際能源危機與全球經濟不景氣的影響。
+        </div>
+      </div>
+
+      <!-- 十大建設與高速公路/雪隧演進 -->
+      <div class="card">
+        <h3 class="card-title">
+          <i data-lucide="construction" aria-hidden="true" width="20" height="20"></i>
+          重點四：十大建設與交通大變革（國道 1 號 &amp; 國道 5 號雪山隧道）
+        </h3>
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>民國六十年代「能源危機」與「十大建設」的關係？</span>
+              <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+            </button>
+            <div class="accordion-body">
+              民國六十年代初期，西亞地區發生戰爭，產油國限制石油出口導致油價大漲，引發全球經濟不景氣。政府推動<strong>十大建設</strong>：興建中山高速公路等多項交通建設、推動<strong>煉鋼、造船與石油化學</strong>等重工業，並增建發電設施穩定能源供應，創造大量就業機會。
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>國道 1 號（中山高速公路）收費站如何演變成 ETC？</span>
+              <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>民國 67 年</strong>：國道 1 號全線通車，沿途設人工收費站（如泰山收費站），用回數票或現金繳費。</li>
+                <li><strong>民國九十年代</strong>：科技進步，採<strong>人工及電子並行</strong>收費。</li>
+                <li><strong>民國 102 年底</strong>：拆除所有收費站，設立電子收費系統（<strong>ETC</strong>）門架，以電子計程收費取代人工收費。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>為什麼要蓋「雪山隧道」？（臺北到宜蘭的交通史）</span>
+              <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+            </button>
+            <div class="accordion-body">
+              早期沒有汽車時，從臺北萬華區徒步走到宜蘭縣（淡蘭古道，現為登山步道）要 <strong>2 到 4 天</strong>；近代雖有<strong>北宜公路</strong>（沿山地興建、彎曲危險）與<strong>北部濱海公路</strong>（沿海岸興建、路線長較耗時），且東部火車票一票難求。政府於民國 80 年興建國道 5 號，其中<strong>雪山隧道歷時 15 年</strong>艱鉅完工，大大縮短北宜往返時間。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 2: 3-2 邁向科技島 ==================== -->
+    <section id="page-c32" class="page-section" aria-labelledby="title-c32">
+      <div class="section-hero">
+        <div>
+          <span class="badge">第三單元 3-2</span>
+          <h2 class="section-title" id="title-c32">臺灣如何邁向<em>科技島</em>？</h2>
+          <p class="subtitle">產業從勞力密集轉向高科技研發創新，透過科學園區設立、專業代工與自有品牌努力，讓臺灣成為世界科技產品的生產重鎮。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="done-btn-c32" onclick="toggleChapterDone('c32')">
+          <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+          標記為已複習
+        </button>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <h3 class="card-title">
+            <i data-lucide="award" aria-hidden="true" width="20" height="20"></i>
+            臺灣科技產業的推手：李國鼎與張忠謀
+          </h3>
+          <div class="info-well">
+            <strong>李國鼎（「點子新、行動快」）：</strong>擔任經濟部長時規畫設立<strong>加工出口區</strong>拓展外銷；轉任政務委員時提出設立<strong>新竹科學園區</strong>的構想，引進資金並策畫電子與資訊產業發展，促使科技產業升級。
+          </div>
+          <div class="info-well">
+            <strong>張忠謀與產業模式：</strong>推動科技產業專業分工（<strong>專業代工</strong>）與研發創新，同時國內企業也致力建立<strong>自有品牌</strong>，讓臺灣成為具備國際競爭力的科技島。
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <i data-lucide="scale" aria-hidden="true" width="20" height="20"></i>
+            科學園區的優勢與挑戰（點擊展開）
+          </h3>
+          <div class="accordion-list">
+            <div class="accordion-item open">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>優勢：帶動產業升級與國際競爭力</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                集中科技人才與研發資源，使臺灣成為世界科技產品生產重鎮，提供高附加價值工作機會，推動經濟持續成長。
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>挑戰：增設園區時若與農民發生土地衝突怎麼辦？</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                科學園區擴建需徵收土地，可能影響原本耕作的農民。政府與開發單位應與農民充分<strong>溝通說明、聽取意見並提供合理補償或安置</strong>，兼顧經濟發展與人民權益。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 科技對生活的影響互動檢核器 -->
+      <div class="card">
+        <div class="brand-row">
+          <div>
+            <h3 class="card-title">
+              <i data-lucide="shield-alert" aria-hidden="true" width="20" height="20"></i>
+              互動檢視：科技生活「便利 vs 風險」分析器
+            </h3>
+            <p class="subtitle">點選不同智慧科技應用情境，看看它們如何改善生活，以及我們必須防範的隱憂！</p>
+          </div>
+          <div class="segmented" role="group" aria-label="智慧科技應用情境">
+            <button type="button" class="seg-btn active" id="tech-btn-home" onclick="setTechScenario('home')">智慧家庭</button>
+            <button type="button" class="seg-btn" id="tech-btn-med" onclick="setTechScenario('med')">智慧醫療</button>
+          </div>
+        </div>
+        <div class="two-col-grid" id="tech-scenario-output">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 3: 4-1 工業化與都市化 ==================== -->
+    <section id="page-c41" class="page-section" aria-labelledby="title-c41">
+      <div class="section-hero">
+        <div>
+          <span class="badge">第四單元 4-1</span>
+          <h2 class="section-title" id="title-c41">工業化與都市化如何影響<em>人們生活</em>？</h2>
+          <p class="subtitle">從農業社會走向工業化與都市化，帶來生活便利與工作選擇，也使近 80% 人口集中都市，產生城鄉各自面臨的難題。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="done-btn-c41" onclick="toggleChapterDone('c41')">
+          <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+          標記為已複習
+        </button>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <h3 class="card-title">
+            <i data-lucide="factory" aria-hidden="true" width="20" height="20"></i>
+            工業化與臺北市南港區轉型縮影
+          </h3>
+          <p class="subtitle">日治時期已有日月潭水力發電所、製糖廠等工業，但多數人仍務農；戰後政府畫設工業區吸引設廠，<strong>從事工業的人口逐漸超過農業</strong>，稱為「工業化」。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>時期</th>
+                  <th>臺北市南港區的樣貌變化</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>早期</td>
+                  <td>多為農田，居民以農業耕作為主</td>
+                </tr>
+                <tr>
+                  <td>日治時期</td>
+                  <td>開始出現瓶蓋、磚瓦、輪胎等工廠</td>
+                </tr>
+                <tr>
+                  <td>民國 45 年</td>
+                  <td>政府設立南港工業區，肥料、麵粉、金屬加工廠陸續進駐</td>
+                </tr>
+                <tr>
+                  <td>民國七十年代</td>
+                  <td>南港區的工廠數量已<strong>超過七百間</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <i data-lucide="pie-chart" aria-hidden="true" width="20" height="20"></i>
+            資訊圖表：臺灣目前城鄉人口集中度
+          </h3>
+          <div class="chart-box" style="min-height: 240px; height: 260px;">
+            <canvas id="chart-urban-ratio"></canvas>
+          </div>
+          <div class="info-well">
+            工業化是都市化的重要動力。臺灣目前已有<strong>近 80% 的人口居住在都市</strong>，人口過度集中造成房價、交通與垃圾問題，同時讓鄉村面臨勞動力外流。
+          </div>
+        </div>
+      </div>
+
+      <!-- 城鄉問題與對策篩選器 -->
+      <div class="card">
+        <div class="brand-row">
+          <div>
+            <h3 class="card-title">
+              <i data-lucide="filter" aria-hidden="true" width="20" height="20"></i>
+              城鄉課題與對策篩選器
+            </h3>
+            <p class="subtitle">依類別篩選都市問題、鄉村困境與政府／科技解決對策（注意考題常考的陷阱細節！）</p>
+          </div>
+          <div class="segmented" role="group" aria-label="城鄉課題分類篩選">
+            <button type="button" class="seg-btn active" id="c41-filter-all" onclick="setUrbanFilter('all')">全部</button>
+            <button type="button" class="seg-btn" id="c41-filter-urban" onclick="setUrbanFilter('urban')">都市問題</button>
+            <button type="button" class="seg-btn" id="c41-filter-rural" onclick="setUrbanFilter('rural')">鄉村困境</button>
+            <button type="button" class="seg-btn" id="c41-filter-solution" onclick="setUrbanFilter('solution')">解決對策</button>
+          </div>
+        </div>
+        <div class="card-grid" id="urban-cards-container">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 4: 4-2 生活圈與交通 ==================== -->
+    <section id="page-c42" class="page-section" aria-labelledby="title-c42">
+      <div class="section-hero">
+        <div>
+          <span class="badge">第四單元 4-2</span>
+          <h2 class="section-title" id="title-c42">生活圈如何形成與<em>城鄉互賴</em>？</h2>
+          <p class="subtitle">隨著交通運輸便捷，人們的生活圈擴大，都市與鄉村各自發揮不同功能、彼此互相依賴，也出現「十五分鐘生活圈」的宜居新概念。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="done-btn-c42" onclick="toggleChapterDone('c42')">
+          <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+          標記為已複習
+        </button>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <h3 class="card-title">
+            <i data-lucide="compass" aria-hidden="true" width="20" height="20"></i>
+            互動體驗：十五分鐘生活圈
+          </h3>
+          <p class="subtitle">點擊下方示意圖中的任一個生活節點，了解「以住家為中心、15 分鐘內可達」如何滿足日常需求！</p>
+          <div class="schematic-wrap">
+            <svg viewBox="0 0 420 260" width="100%" height="230" role="img" aria-label="十五分鐘生活圈互動示意圖">
+              <circle cx="210" cy="130" r="108" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-dasharray="6 6"></circle>
+              <circle cx="210" cy="130" r="62" fill="var(--surface-container-low)" stroke="var(--primary-container)" stroke-width="2"></circle>
+              <g class="svg-node" onclick="selectLifeZone('home')">
+                <circle cx="210" cy="130" r="32" fill="var(--primary)"></circle>
+                <text x="210" y="135" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="800">住家</text>
+              </g>
+              <g class="svg-node" onclick="selectLifeZone('work')">
+                <rect x="170" y="10" width="80" height="34" rx="17" fill="var(--secondary)"></rect>
+                <text x="210" y="32" text-anchor="middle" fill="var(--on-secondary)" font-size="13" font-weight="700">公司工作</text>
+              </g>
+              <g class="svg-node" onclick="selectLifeZone('school')">
+                <rect x="302" y="65" width="90" height="34" rx="17" fill="var(--tertiary)"></rect>
+                <text x="347" y="87" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">學校就學</text>
+              </g>
+              <g class="svg-node" onclick="selectLifeZone('food')">
+                <rect x="296" y="165" width="96" height="34" rx="17" fill="var(--primary-container)"></rect>
+                <text x="344" y="187" text-anchor="middle" fill="var(--on-primary-container)" font-size="13" font-weight="700">餐廳採買</text>
+              </g>
+              <g class="svg-node" onclick="selectLifeZone('park')">
+                <rect x="28" y="165" width="96" height="34" rx="17" fill="var(--secondary-container)"></rect>
+                <text x="76" y="187" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">公園休憩</text>
+              </g>
+              <g class="svg-node" onclick="selectLifeZone('clinic')">
+                <rect x="28" y="65" width="96" height="34" rx="17" fill="var(--tertiary-container)"></rect>
+                <text x="76" y="87" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">醫療保健</text>
+              </g>
+            </svg>
+            <div class="info-well" id="lifezone-detail">
+              <strong>住家為中心：</strong>十五分鐘生活圈的概念，就是以住家為出發點，透過步行、自行車或大眾運輸在 15 分鐘內滿足各種生活需求，同時減少長途通勤的碳排放與塞車。
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <i data-lucide="arrow-left-right" aria-hidden="true" width="20" height="20"></i>
+            城鄉關係與環境省思（含必考題焦點）
+          </h3>
+          <div class="accordion-list">
+            <div class="accordion-item open">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>都市與鄉村如何「互相依賴」？</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                <ul>
+                  <li><strong>鄉村供給都市</strong>：新鮮農漁產品、水資源、自然風景與假日休憩空間。</li>
+                  <li><strong>都市支援鄉村</strong>：多元就業機會、完善的醫療資源、高等教育、商業機能與文化活動。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="accordion-item open">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>【高難度必考】戰後初期臺中綠川嚴重汙染，廢水主要來自哪裡？</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                答案是：<strong>住家</strong>！戰後初期，綠川兩岸有許多建築物直接架設在河道上，居民經常將生活廢水直接排入河川，造成嚴重汙染。這提醒我們除了工廠廢水，日常居家生活與社區環境治理同樣關鍵。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 5: 4-3 地方創生與永續 ==================== -->
+    <section id="page-c43" class="page-section" aria-labelledby="title-c43">
+      <div class="section-hero">
+        <div>
+          <span class="badge">第四單元 4-3</span>
+          <h2 class="section-title" id="title-c43">都市與鄉村如何邁向<em>永續發展</em>？</h2>
+          <p class="subtitle">為了替未來居民保留適合生存的環境，各地透過生態保育、社區公民行動與地方創生，實現生態與人文和諧共存。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="done-btn-c43" onclick="toggleChapterDone('c43')">
+          <i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i>
+          標記為已複習
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="tag-row"><span class="badge">與環境和諧共存</span></div>
+          <h3 class="card-title">南投魚池鄉・澀水社區</h3>
+          <p class="subtitle">面對山區自然災害風險，居民共同展開行動，成功把危機轉化為生態觀光亮點：</p>
+          <div class="accordion-list">
+            <div class="accordion-item open">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>具體生態與減碳行動（點擊展開）</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                <ul>
+                  <li>積極參與<strong>植樹與野溪整治</strong>，有效減少土石流風險。</li>
+                  <li>以符合生態環境與減碳概念打造<strong>漫心湖</strong>休憩空間。</li>
+                  <li>將<strong>紅茶茶園</strong>與周邊森林結合為森林步道，吸引遊客觀光。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tag-row"><span class="badge">地方創生</span></div>
+          <h3 class="card-title">屏東咖啡與青年返鄉</h3>
+          <p class="subtitle">為解決鄉村青壯年人口外移、勞動力不足與城鄉差距擴大，政府推出「地方創生」計畫：</p>
+          <div class="accordion-list">
+            <div class="accordion-item open">
+              <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+                <span>地方創生的核心精神是什麼？</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="accordion-body">
+                以<strong>地方特色結合創新觀念</strong>，發展適合在地的產業（例如<strong>屏東咖啡</strong>產業），在當地創造就業機會、活化家鄉文化，藉此<strong>吸引青年返鄉發展</strong>。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 桃園藻礁保護區互動放大鏡 -->
+      <div class="card">
+        <h3 class="card-title">
+          <i data-lucide="waves" aria-hidden="true" width="20" height="20"></i>
+          守護自然生態：桃園觀新藻礁生態系野生動物保護區（點擊探索）
+        </h3>
+        <p class="subtitle">藻礁的生長極為緩慢，一旦被破壞將難以復原。政府在桃園市<strong>觀音區與新屋區</strong>設立保護區，點擊下方圖卡觀察保護區內的代表生物！</p>
+        <div class="card-grid">
+          <button type="button" class="card card-interactive" onclick="selectReefBio('reef')">
+            <h4 class="card-title">千年「藻礁」地形</h4>
+            <p class="subtitle">由無節珊瑚藻層層堆疊鈣化而成，生長極緩慢，是海岸生物的育嬰房。</p>
+          </button>
+          <button type="button" class="card card-interactive" onclick="selectReefBio('crab')">
+            <h4 class="card-title">螃蟹（約 10 公分）</h4>
+            <p class="subtitle">棲息在藻礁縫隙與潮間帶泥灘中，依靠藻礁提供的食物與遮蔽躲避天敵。</p>
+          </button>
+          <button type="button" class="card card-interactive" onclick="selectReefBio('mudskipper')">
+            <h4 class="card-title">彈塗魚（約 6～7 公分）</h4>
+            <p class="subtitle">能在退潮時利用胸鰭在礁岩泥地上跳躍移動的兩棲魚類，是保護區常見嬌客。</p>
+          </button>
+        </div>
+        <div class="info-well" id="reef-bio-detail">
+          點選上方任一張生物或生態卡片，查看課本重點與保育意義！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁面 6: 全功能刷題系統 ==================== -->
+    <section id="page-quiz" class="page-section" aria-labelledby="title-quiz">
+      <div class="section-hero">
+        <div>
+          <span class="badge">五大題型・自動洗牌・錯題複習</span>
+          <h2 class="section-title" id="title-quiz">全功能<em>刷題測驗</em>系統</h2>
+          <p class="subtitle">完整收錄期末考題庫精選題與康軒六上課本核心試題，支援是非、選擇、填充、多選與歷史排序五大題型。</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="showQuizSubView('setup')">測驗設定</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="showQuizSubView('wrongbook')">
+            錯題複習本 (<span id="wrongbook-btn-count">0</span>)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="showQuizSubView('history')">成績紀錄</button>
+        </div>
+      </div>
+
+      <!-- 子視圖 A: 測驗設定面板 -->
+      <div id="quiz-view-setup" class="card">
+        <h3 class="card-title">設定本次測驗參數</h3>
+        <div class="card-grid">
+          <div class="control-group">
+            <label class="control-label" for="quiz-count">每次測驗題數</label>
+            <select id="quiz-count" class="select-pill">
+              <option value="5">5 題（快速暖身）</option>
+              <option value="10" selected>10 題（標準練習）</option>
+              <option value="20">20 題（模擬期末考）</option>
+              <option value="all">全選（符合條件之全部題目）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="quiz-type">題型篩選</label>
+            <select id="quiz-type" class="select-pill">
+              <option value="all" selected>五大題型綜合隨機</option>
+              <option value="tf">是非題</option>
+              <option value="mc">選擇題（含期末考原題）</option>
+              <option value="fill">填充題</option>
+              <option value="multi">多選勾選題</option>
+              <option value="order">歷史／事件排序題</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="quiz-unit">單元範圍</label>
+            <select id="quiz-unit" class="select-pill">
+              <option value="all" selected>全範圍（第三＋第四單元）</option>
+              <option value="3-1">3-1 戰後經濟發展</option>
+              <option value="3-2">3-2 邁向科技島</option>
+              <option value="4-1">4-1 工業化與都市化</option>
+              <option value="4-2">4-2 生活圈與城鄉互賴</option>
+              <option value="4-3">4-3 地方創生與永續</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="quiz-diff">難易度</label>
+            <select id="quiz-diff" class="select-pill">
+              <option value="all" selected>全部難度（易・中・難）</option>
+              <option value="易">易</option>
+              <option value="中">中</option>
+              <option value="難">難（挑戰高難度題）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inline-feedback warning" id="quiz-setup-msg"></div>
+
+        <div class="tag-row">
+          <button type="button" class="btn btn-primary" onclick="startNewQuiz()">
+            <i data-lucide="play" aria-hidden="true" width="18" height="18"></i>
+            開始隨機抽題測驗
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-practice-wrong" onclick="startWrongQuestionsQuiz()">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+            專攻錯題複習本
+          </button>
+        </div>
+      </div>
+
+      <!-- 子視圖 B: 作答中 -->
+      <div id="quiz-view-active" style="display: none; flex-direction: column; gap: var(--space-lg);">
+        <div class="card">
+          <div class="brand-row">
+            <div class="tag-row" id="active-q-tags"></div>
+            <span class="kpi-label" id="active-q-progress-text">第 1 / 10 題</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill pink" id="active-q-progress-bar" style="width: 10%;"></div>
+          </div>
+
+          <h3 class="section-title" id="active-q-stem" style="margin-top: var(--space-sm);">題目載入中…</h3>
+
+          <div id="active-q-body"></div>
+
+          <div class="inline-feedback warning" id="quiz-submit-guard"></div>
+
+          <div class="brand-row" style="margin-top: var(--space-md);">
+            <div class="tag-row">
+              <button type="button" class="btn btn-outline" id="btn-prev-q" onclick="navigateQuizQuestion(-1)">上一題</button>
+              <button type="button" class="btn btn-outline" id="btn-next-q" onclick="navigateQuizQuestion(1)">下一題</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-finish-quiz" onclick="finishCurrentQuiz(this)">
+              交卷並批改成績
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="kpi-label">題號快速跳轉（紫色＝已作答，粉紅＝目前題目）</p>
+          <div class="q-nav-grid" id="active-q-dots"></div>
+        </div>
+      </div>
+
+      <!-- 子視圖 C: 測驗結果與錯題複習專區 -->
+      <div id="quiz-view-result" style="display: none; flex-direction: column; gap: var(--space-lg);">
+        <div class="card-grid">
+          <div class="card">
+            <p class="kpi-label">本次測驗總分</p>
+            <p class="kpi-value" id="res-score">0 分</p>
+            <p class="subtitle" id="res-summary-text">答對 0 / 0 題</p>
+          </div>
+          <div class="card">
+            <p class="kpi-label">表現評語與建議</p>
+            <p class="card-title" id="res-rank-title">—</p>
+            <p class="subtitle" id="res-rank-advice">—</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">各知識點與題型表現分析</h3>
+          <div class="table-wrap" id="res-breakdown-table"></div>
+        </div>
+
+        <div class="card">
+          <div class="brand-row">
+            <h3 class="card-title">錯題複習專區（本次答錯題目與詳解）</h3>
+            <div class="tag-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="showQuizSubView('setup')">再測一次</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="startWrongQuestionsQuiz()">重練所有錯題</button>
+            </div>
+          </div>
+          <div id="res-wrong-list" class="accordion-list"></div>
+        </div>
+      </div>
+
+      <!-- 子視圖 D: 個人錯題複習本 -->
+      <div id="quiz-view-wrongbook" class="card" style="display: none;">
+        <div class="brand-row">
+          <div>
+            <h3 class="card-title">個人錯題複習專區</h3>
+            <p class="subtitle">只要答錯過的題目都會自動收錄於此；重練並答對後即可從錯題本移除！</p>
+          </div>
+          <div class="tag-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="startWrongQuestionsQuiz()">立即重練錯題本</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearWrongBook(this)">清空錯題本</button>
+          </div>
+        </div>
+        <div id="wrongbook-list" class="accordion-list"></div>
+      </div>
+
+      <!-- 子視圖 E: 歷次成績紀錄 -->
+      <div id="quiz-view-history" class="card" style="display: none;">
+        <div class="brand-row">
+          <div>
+            <h3 class="card-title">歷次測驗成績紀錄</h3>
+            <p class="subtitle">系統會自動儲存你每次測驗的分數、範圍與答題表現。</p>
+          </div>
+          <div class="tag-row">
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportScoreHistory()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              匯出成績 CSV
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetScoreHistory(this)">清除歷史紀錄</button>
+          </div>
+        </div>
+        <div id="history-table-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>資料來源說明：</strong>本互動複習網站內容與題庫整理自康軒版國小社會六年級上學期課本（第三單元 3-1、3-2；第四單元 4-1、4-2、4-3）與期末考社會題目與詳解教材。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==================== 1. 課本與題庫資料 (全面使用反引號避免跳脫問題) ==================== */
+    const TIMELINE_EVENTS = [
+      {
+        id: `tl_1`,
+        year: `民國 34 年`,
+        order: 1,
+        title: `中華民國接收臺灣、澎湖`,
+        summary: `日本戰敗後，中華民國接收臺灣與澎湖，初期因官員施政不當與作戰失利，經濟困頓、民眾生活困苦。`
+      },
+      {
+        id: `tl_2`,
+        year: `民國 38–42 年`,
+        order: 2,
+        title: `推動土地改革三部曲`,
+        summary: `依序推動「三七五減租 → 公地放領 → 耕者有其田」，減輕農民租金並讓農民擁有土地，部分地主運用補償金轉投工商業。`
+      },
+      {
+        id: `tl_3`,
+        year: `民國 40 年代`,
+        order: 3,
+        title: `美援物資與民生工業`,
+        summary: `美國基於軍事防衛提供麵粉、奶粉與棉花，並資助天輪發電廠、石門水庫；臺灣發展紡織與鳳梨罐頭等民生工業。`
+      },
+      {
+        id: `tl_4`,
+        year: `民國 55 年起`,
+        order: 4,
+        title: `設立高雄加工出口區`,
+        summary: `政府設置加工出口區（今高雄前鎮科技產業園區），拓展成衣、塑膠與電鍋等外銷市場，女性成為重要勞動力。`
+      },
+      {
+        id: `tl_5`,
+        year: `民國 60 年代`,
+        order: 5,
+        title: `十大建設與國道 1 號通車`,
+        summary: `因應國際能源危機，推動交通建設（民國 67 年中山高速公路全線通車設人工收費站）與煉鋼、造船、石化重工業。`
+      },
+      {
+        id: `tl_6`,
+        year: `民國 69 年後～102 年`,
+        order: 6,
+        title: `新竹科學園區與 ETC 時代`,
+        summary: `李國鼎推動設立新竹科學園區邁向科技島；國道 5 號雪山隧道歷時 15 年通車，國道 1 號於民國 102 年底改採 ETC 電子計程收費。`
+      }
+    ];
+
+    const EPZ_DATA = {
+      years: [`民國56年`, `民國58年`, `民國60年`, `民國62年`, `民國64年`],
+      male: [932, 5185, 9367, 17460, 13799],
+      female: [4693, 22696, 37811, 58097, 52316]
+    };
+
+    const URBAN_ITEMS = [
+      {
+        cat: `urban`,
+        badge: `都市問題`,
+        title: `房價與租金飆漲`,
+        desc: `人口過度集中於都市（例如新竹縣竹北市），使房屋價格與租金上漲，居民須承擔高居住費用且居住空間顯得狹窄。`
+      },
+      {
+        cat: `urban`,
+        badge: `都市問題`,
+        title: `通勤交通壅塞`,
+        desc: `都市就業與通勤人口不斷增加，使原有的交通建設無法負荷大量通勤需求，導致上下班尖峰時段容易壅塞。`
+      },
+      {
+        cat: `urban`,
+        badge: `都市問題`,
+        title: `垃圾掩埋與焚化危機`,
+        desc: `六都每天產生的垃圾量龐大，加上垃圾掩埋場剩餘空間比率偏低、焚化廠廠齡偏高造成焚化量不足，垃圾問題日益嚴重。`
+      },
+      {
+        cat: `rural`,
+        badge: `鄉村困境`,
+        title: `青壯年外流與高齡化`,
+        desc: `鄉村青壯年人口大量往都市集中，導致鄉村勞動力不足與人口高齡化，如果農民不再耕作，將面臨耕地荒廢的危機。`
+      },
+      {
+        cat: `rural`,
+        badge: `鄉村困境`,
+        title: `資源與機能相對不足`,
+        desc: `鄉村地區除了醫療與交通相對不便外，因人口密度低、產業結構不同，也面臨就業機會少、教育資源與商業機能較不如都市便利的困境。`
+      },
+      {
+        cat: `solution`,
+        badge: `解決對策`,
+        title: `垃圾費隨袋徵收（部分地區）`,
+        desc: `民眾依垃圾量購買專用垃圾袋，促使其思考垃圾減量與資源分類回收。注意：目前僅在臺北市、新北市與少數地區實施，並非全國全面實施！`
+      },
+      {
+        cat: `solution`,
+        badge: `解決對策`,
+        title: `農業機械化耕作`,
+        desc: `部分農民開始採用收割機、無人機等設備耕作，可彌補部分農業人力不足的問題，但仍須有農民投入才能完全避免耕地荒廢。`
+      }
+    ];
+
+    const LIFE_ZONE_INFO = {
+      home: `<strong>住家（核心起點）：</strong>十五分鐘生活圈以住家為中心，強調不用長途開車跨區，在 15 分鐘內即可完成多數日常活動。`,
+      work: `<strong>公司工作：</strong>若住家附近有合適的就業機會，居民便無須每天長途塞車通勤，大大減輕都市交通負荷。`,
+      school: `<strong>學校就學：</strong>孩子能在鄰近社區安全步行或騎車上下學，減少家長接送的交通車流。`,
+      food: `<strong>餐廳與採買：</strong>十五分鐘內就能抵達市場、超市與餐廳，滿足日常飲食與購物需要。`,
+      park: `<strong>公園綠地休憩：</strong>社區周邊保留公園與步道空間，讓居民在忙碌之餘隨時親近綠意、維持身心健康。`,
+      clinic: `<strong>醫療保健診所：</strong>日常看診或長輩領藥就近解決，提高社區生活的便利性與安全感。`
+    };
+
+    const REEF_BIO_INFO = {
+      reef: `<strong>桃園觀新藻礁保護區：</strong>位於桃園市觀音區與新屋區，藻礁生長速度極緩慢，一旦破壞將難以復原，政府設立野生動物保護區加以守護，同時也是民眾認識生態系的重要場所。`,
+      crab: `<strong>藻礁螃蟹（實際大小約 10 公分）：</strong>在藻礁礁體孔隙中覓食與棲息，是潮間帶食物鏈中不可或缺的角色。`,
+      mudskipper: `<strong>彈塗魚（實際大小約 6～7 公分）：</strong>能於退潮裸露的泥灘礁岸活動呼吸，保護藻礁生態系才能讓這些可愛的潮間帶生物繼續繁衍。`
+    };
+
+    /* 30 題完整題庫：包含 20261206_國小社會_01_題目與詳解.pdf 原題 + 課本五大題型全面覆蓋 */
+    const QUESTION_BANK = [
+      /* --- 選擇題 (10題，含 PDF 原題) --- */
+      {
+        id: `q1`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `3-1`,
+        topic: `戰後臺灣經濟發展`,
+        diff: `難`,
+        fromPdf: true,
+        stem: `在臺灣經濟發展的過程中，政府會依據當時的情況推動相關政策或建設，下列臺灣經濟措施的排序何者正確？`,
+        options: [
+          `設置加工出口區→設立科學園區→推動土地改革`,
+          `設立科學園區→設置加工出口區→推動土地改革`,
+          `推動土地改革→設立科學園區→設置加工出口區`,
+          `推動土地改革→設置加工出口區→設立科學園區`
+        ],
+        answerIndex: 3,
+        explain: `臺灣戰後先在民國三十、四十年代「推動土地改革」改善農業與民生；接著於民國五十、六十年代「設置加工出口區」發展輕工業與外銷；最後再「設立科學園區」（如新竹科學園區）推動科技產業升級。`
+      },
+      {
+        id: `q2`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `4-2`,
+        topic: `都市與鄉村`,
+        diff: `難`,
+        fromPdf: true,
+        stem: `戰後初期，綠川兩岸有許多建築物直接架設在河道上，人們經常將廢水排入河川，造成綠川嚴重汙染。請問上述的廢水主要來自哪裡？`,
+        options: [`住家`, `學校`, `工廠`, `百貨公司`],
+        answerIndex: 0,
+        explain: `戰後初期綠川兩岸架設在河道上的多為民宅住家，居民直接將生活廢水排入河川，導致綠川水質嚴重惡化。`
+      },
+      {
+        id: `q3`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `3-1`,
+        topic: `都市與鄉村・土地改革`,
+        diff: `中`,
+        fromPdf: true,
+        stem: `戰後初期，政府推動土地改革政策，帶來多方面的影響，這些影響不包含下列何者？`,
+        options: [
+          `農作物產量提升`,
+          `地主土地被政府徵收`,
+          `農民的租金負擔減輕`,
+          `獲得日本的農耕技術支援`
+        ],
+        answerIndex: 3,
+        explain: `土地改革透過三七五減租減輕農民租金、公地放領與耕者有其田讓農民取得土地（並徵收地主部分土地給予補償），使農民更願意努力耕作提升產量；政策並未包含「獲得日本的農耕技術支援」。`
+      },
+      {
+        id: `q4`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `4-1`,
+        topic: `都市與鄉村`,
+        diff: `難`,
+        fromPdf: true,
+        stem: `關於都市化帶來的問題，下列敘述何者正確？`,
+        options: [
+          `人口過度集中，導致都市的居住費用下跌`,
+          `政府目前已在全國各縣市全面實施「垃圾費隨袋徵收」`,
+          `鄉村地區目前因為機械化耕作普及，已經完全解決了耕地荒廢的危機`,
+          `都市化使人口集中，雖然生活便利，但也造成交通壅塞`
+        ],
+        answerIndex: 3,
+        explain: `①隨著都市人口增加，居住費用愈來愈高而非下跌。②目前只在臺北市、新北市與少數地區實施「垃圾費隨袋徵收」。③若農民不再耕作，鄉村仍有可能面臨耕地荒廢危機。④都市人口集中確實帶來生活便利，但也使交通建設無法負荷通勤需求而造成壅塞。`
+      },
+      {
+        id: `q5`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `3-1`,
+        topic: `戰後臺灣經濟發展`,
+        diff: `難`,
+        fromPdf: true,
+        stem: `民國五十、六十年代，政府陸續設立加工出口區，鼓勵廠商設立工廠，除了供應國內需求之外，還有下列哪一個重要的政策目標？`,
+        options: [
+          `拓展外銷市場`,
+          `平衡男女就業不均`,
+          `鼓勵都市人口回流農村`,
+          `推動工業人口轉向農業`
+        ],
+        answerIndex: 0,
+        explain: `政府設置加工出口區（如高雄加工出口區），提供良好投資環境吸引國內外廠商設廠生產成衣、塑膠製品與家電，不僅滿足國內市場需求，更重要的目標是「拓展外銷市場」，行銷全世界。`
+      },
+      {
+        id: `q6`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `3-1`,
+        topic: `戰後臺灣經濟發展`,
+        diff: `中`,
+        fromPdf: true,
+        stem: `臺灣經濟從戰後的蕭條到現今的高科技產業，每一次的轉型都有賴於政府的推動，以及人民的努力付出。請問：有關臺灣經濟發展的敘述，下列何者有誤？`,
+        options: [
+          `土地改革改善了農民的生活`,
+          `加工出口區的設立使臺灣邁向科技島`,
+          `十大建設的項目包含交通、煉鋼、造船、能源與石油化學等重工業`,
+          `科學園區的設立使臺灣成為世界科技產品的生產重鎮`
+        ],
+        answerIndex: 1,
+        explain: `加工出口區主要發展成衣、塑膠製品與傳統家電裝配等勞力密集加工產業；讓臺灣真正轉型邁向「科技島」並成為世界科技產品生產重鎮的，是「科學園區」的設立與高科技研發創新。`
+      },
+      {
+        id: `q7`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `4-1`,
+        topic: `都市與鄉村`,
+        diff: `中`,
+        fromPdf: true,
+        stem: `鄉村地區除了醫療與交通相對不便外，由於人口密度低與產業結構不同，還可能面臨下列哪一項困境？`,
+        options: [
+          `就業機會少、教育資源相對不足及商業機能較不便利`,
+          `大量通勤族塞爆捷運與快速道路`,
+          `都市房價過高造成居住空間狹窄`,
+          `垃圾焚化廠廠齡偏高導致城市垃圾堆成山`
+        ],
+        answerIndex: 0,
+        explain: `依據題庫詳解，鄉村地區因人口密度低與產業結構因素，除醫療交通不便外，也面臨就業機會少、教育資源相對不足以及商業機能較不如都市便利等困境。`
+      },
+      {
+        id: `q8`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `3-1`,
+        topic: `美援與民生工業`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `民國四十年代美國對臺灣提供援助（美援），下列哪兩項重大基礎工程都是運用美援資金所建造的？`,
+        options: [
+          `天輪發電廠、石門水庫`,
+          `中山高速公路、雪山隧道`,
+          `新竹科學園區、高雄前鎮園區`,
+          `桃園觀新藻礁保護區、漫心湖`
+        ],
+        answerIndex: 0,
+        explain: `位於大甲溪的天輪發電廠是第一座獲得美援資助的工程；石門水庫同樣運用美援資金建造，完工後提供農田充足的灌溉水源。`
+      },
+      {
+        id: `q9`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `3-1`,
+        topic: `公共建設與交通`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `關於連結臺北到宜蘭的「國道 5 號與雪山隧道」，下列哪一項說明最符合課本敘述？`,
+        options: [
+          `雪山隧道歷時十五年完工，解決雪山山脈阻隔造成的往來不便`,
+          `早年沒有汽車時，從臺北徒步到宜蘭只要半天時間`,
+          `北部濱海公路彎曲起伏危險，所以被規畫為登山步道`,
+          `國道 5 號通車後，人工收費站一直保留至今從未拆除`
+        ],
+        answerIndex: 0,
+        explain: `早期從臺北萬華徒步到宜蘭（淡蘭古道，現為登山步道）需二到四天；北宜公路彎曲危險、濱海公路路線長；政府於民國 80 年動工興建國道 5 號，雪山隧道歷時十五年完工。`
+      },
+      {
+        id: `q10`,
+        type: `mc`,
+        typeLabel: `選擇題`,
+        unit: `3-2`,
+        topic: `邁向科技島`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `被譽為「點子新、行動快」，曾規畫設立加工出口區，後來又提出設立新竹科學園區構想的重要推手是哪一位？`,
+        options: [`李國鼎`, `張忠謀`, `蔣渭水`, `八田與一`],
+        answerIndex: 0,
+        explain: `李國鼎擔任經濟部長時規畫設立加工出口區，轉任政務委員時提出設立新竹科學園區的點子，引進資金與策畫電子資訊產業發展，帶動科技產業升級。`
+      },
+
+      /* --- 是非題 (6題) --- */
+      {
+        id: `q11`,
+        type: `tf`,
+        typeLabel: `是非題`,
+        unit: `3-1`,
+        topic: `土地改革`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `土地改革第一步「三七五減租」規定，農民每收成 1,000 公斤農作物，最多只能繳給地主 375 公斤的租金。`,
+        answer: true,
+        explain: `正確！三七五減租限制最高地租不得超過主要作物正產品全年收穫總量的千分之 375（即 1,000 公斤最多繳 375 公斤），減輕了農民的負擔。`
+      },
+      {
+        id: `q12`,
+        type: `tf`,
+        typeLabel: `是非題`,
+        unit: `3-1`,
+        topic: `加工出口區與女力`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `民國五十、六十年代，高雄加工出口區的工廠中，男性員工總人數遠比女性員工還要多出許多。`,
+        answer: false,
+        explain: `錯誤！根據課本統計圖與說明，早年加工出口區是女性工作者占大多數（例如民國 62 年女性高達 58,097 人，男性為 17,460 人），臺灣女工手藝精巧，撐起了加工產業的一片天。`
+      },
+      {
+        id: `q13`,
+        type: `tf`,
+        typeLabel: `是非題`,
+        unit: `3-1`,
+        topic: `公共建設與交通`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `國道 1 號（中山高速公路）在民國 67 年全線通車時設有人工收費站，直到民國 102 年底才全面拆除改為電子計程收費（ETC）。`,
+        answer: true,
+        explain: `正確！國道 1 號經歷民國 67 年人工收費（回數票與現金）→民國九十年代人工與電子並行→民國 102 年底改為 ETC 門架電子計程收費的三階段變革。`
+      },
+      {
+        id: `q14`,
+        type: `tf`,
+        typeLabel: `是非題`,
+        unit: `3-2`,
+        topic: `科技產品對生活的影響`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `現代人可透過手機或語音操控智慧家電十分方便，但使用時仍須注意個人資訊外洩或遭駭客窺探隱私的風險。`,
+        answer: true,
+        explain: `正確！智慧家電雖然能遠端操控並監控安全，但網路連線也可能面臨資安外洩與隱私被窺探的風險，過度依賴科技時應做好防範並謹慎使用。`
+      },
+      {
+        id: `q15`,
+        type: `tf`,
+        typeLabel: `是非題`,
+        unit: `4-1`,
+        topic: `工業化的發展`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `臺北市南港區早期多為農田，直到民國七十年代因為政府禁止設廠，當地仍然沒有任何工廠進駐。`,
+        answer: false,
+        explain: `錯誤！南港區是臺灣工業化的縮影，民國 45 年政府就已設立南港工業區，到了民國七十年代，南港區的工廠數量已超過七百間。`
+      },
+      {
+        id: `q16`,
+        type: `tf`,
+        typeLabel: `是非題`,
+        unit: `4-2`,
+        topic: `生活圈的發展`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `「十五分鐘生活圈」是指以住家為中心，在十五分鐘能到達的範圍內滿足工作、就學、餐飲與休憩等各種生活需求。`,
+        answer: true,
+        explain: `正確！十五分鐘生活圈讓居民能在住家周邊短時間內滿足生活所需，提升生活便利性。`
+      },
+
+      /* --- 填充題 (5題) --- */
+      {
+        id: `q17`,
+        type: `fill`,
+        typeLabel: `填充題`,
+        unit: `3-1`,
+        topic: `加工出口區`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `民國 55 年政府設立了臺灣第一個加工出口區（今前鎮科技產業園區），請問該加工出口區位於臺灣南部的哪一個直轄市？`,
+        accepted: [`高雄`, `高雄市`, `高雄加工出口區`],
+        hints: [`高雄`, `臺南`, `臺中`, `桃園`],
+        displayAnswer: `高雄`,
+        explain: `民國 55 年政府設立「高雄加工出口區」（今高雄前鎮科技產業園區），吸引國內外廠商設廠拓展外銷。`
+      },
+      {
+        id: `q18`,
+        type: `fill`,
+        typeLabel: `填充題`,
+        unit: `3-1`,
+        topic: `公共建設`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `民國六十年代初期全球發生能源危機與經濟不景氣，政府為了因應情勢並推動交通、煉鋼、造船與石化等基礎建設，實施了哪一項重大國家建設計畫？（四個字）`,
+        accepted: [`十大建設`],
+        hints: [`十大建設`, `土地改革`, `地方創生`, `工業化`],
+        displayAnswer: `十大建設`,
+        explain: `為了因應能源危機並提升生產與交通運輸能力，政府推動「十大建設」，完成中山高速公路與煉鋼、造船、石油化學等重工業。`
+      },
+      {
+        id: `q19`,
+        type: `fill`,
+        typeLabel: `填充題`,
+        unit: `3-1`,
+        topic: `交通建設`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `國道 5 號連接臺北與宜蘭，其中穿越高聳山脈、工程艱鉅舉世聞名且歷時十五年才完工的隧道名稱是什麼？`,
+        accepted: [`雪山隧道`, `雪隧`],
+        hints: [`雪山隧道`, `八卦山隧道`, `泰山收費站`, `淡蘭古道`],
+        displayAnswer: `雪山隧道`,
+        explain: `國道 5 號穿越雪山山脈的「雪山隧道」歷時十五年完工，大幅縮短臺北往返宜蘭的時間。`
+      },
+      {
+        id: `q20`,
+        type: `fill`,
+        typeLabel: `填充題`,
+        unit: `3-2`,
+        topic: `邁向科技島`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `政府在李國鼎等人的推動下，設立了臺灣第一座科學園區以引進資金並發展電子與資訊產業，請問這座科學園區的完整名稱是？`,
+        accepted: [`新竹科學園區`, `竹科`],
+        hints: [`新竹科學園區`, `高雄加工出口區`, `南港工業區`, `前鎮科技產業園區`],
+        displayAnswer: `新竹科學園區`,
+        explain: `李國鼎轉任政務委員時提出設立「新竹科學園區」的點子，促使科技產業升級，讓臺灣邁向科技島。`
+      },
+      {
+        id: `q21`,
+        type: `fill`,
+        typeLabel: `填充題`,
+        unit: `4-1`,
+        topic: `都市化問題與對策`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `為了減輕都市垃圾量過多的問題，臺北市、新北市與少數地區由政府統一製作不同容量的專用垃圾袋供民眾購買，此制度稱為什麼？`,
+        accepted: [`垃圾費隨袋徵收`, `隨袋徵收`],
+        hints: [`垃圾費隨袋徵收`, `三七五減租`, `公地放領`, `電子計程收費`],
+        displayAnswer: `垃圾費隨袋徵收`,
+        explain: `「垃圾費隨袋徵收」是指隨垃圾量來計算垃圾處理費，讓民眾為了省錢而主動減少垃圾並加強資源分類回收。`
+      },
+
+      /* --- 多選勾選題 (5題) --- */
+      {
+        id: `q22`,
+        type: `multi`,
+        typeLabel: `多選勾選題`,
+        unit: `3-1`,
+        topic: `美援的影響`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `關於民國四十年代「美國援助（美援）」對臺灣人民生活的影響，下列哪些敘述是正確的？（複選）`,
+        options: [
+          `帶來棉花、麵粉與奶粉等物資，使麵食與牛奶成為常見飲食`,
+          `部分物資缺乏的民眾將麵粉袋留下來縫製成褲子`,
+          `美援資金資助興建天輪發電廠與石門水庫等基礎設施`,
+          `美援只用來補助晶片製造與智慧醫療研發`
+        ],
+        answerIndices: [0, 1, 2],
+        explain: `美援解決了當時糧食與生活用品不足的問題（麵粉袋做褲子、麵食與牛奶普及），並資助天輪發電廠與石門水庫及民生工業發展；當時尚未發展晶片與智慧醫療。`
+      },
+      {
+        id: `q23`,
+        type: `multi`,
+        typeLabel: `多選勾選題`,
+        unit: `3-1`,
+        topic: `土地改革`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `戰後政府為促進農業發展與改善農民生活，推動了哪三項土地改革步驟？（複選）`,
+        options: [
+          `三七五減租`,
+          `公地放領`,
+          `耕者有其田`,
+          `地方創生計畫`
+        ],
+        answerIndices: [0, 1, 2],
+        explain: `土地改革的過程依序為「三七五減租」、「公地放領」與「耕者有其田」；「地方創生計畫」則是現代政府為活化鄉村產業所推動的政策。`
+      },
+      {
+        id: `q24`,
+        type: `multi`,
+        typeLabel: `多選勾選題`,
+        unit: `4-1`,
+        topic: `都市化帶來的問題`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `臺灣目前已有近 80% 人口居住在都市，人口過度集中於「都市」容易帶來下列哪些問題？（複選）`,
+        options: [
+          `房屋價格與租金上漲，居住空間顯得狹窄`,
+          `交通建設無法負荷大量通勤需求，造成交通壅塞`,
+          `垃圾掩埋場空間不足與焚化廠老化，使垃圾量難以消化`,
+          `鄉村青壯年人口過度集中在農田裡工作`
+        ],
+        answerIndices: [0, 1, 2],
+        explain: `都市人口集中導致居住費用升高（如新竹縣竹北市）、通勤塞車與垃圾處理壓力；鄉村則是面臨青壯年往都市集中導致勞動力不足與高齡化。`
+      },
+      {
+        id: `q25`,
+        type: `multi`,
+        typeLabel: `多選勾選題`,
+        unit: `4-3`,
+        topic: `地方創生與永續發展`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `下列哪些做法展現了臺灣都市與鄉村「與環境共存」或「守護自然與地方創生」的行動？（複選）`,
+        options: [
+          `南投縣澀水社區居民植樹、整治野溪並打造減碳的漫心湖`,
+          `政府在桃園市觀音區與新屋區設立觀新藻礁野生動物保護區`,
+          `屏東結合咖啡地方特色推動地方創生，吸引青年返鄉就業`,
+          `將農業用地全部直接改建為大型工廠，不需遵守土地使用規定`
+        ],
+        answerIndices: [0, 1, 2],
+        explain: `澀水社區防災生態觀光、桃園觀新藻礁保護區保育螃蟹與彈塗魚、屏東咖啡地方創生皆屬永續發展行動；農業用地依法不能隨意建造大樓與工廠。`
+      },
+      {
+        id: `q26`,
+        type: `multi`,
+        typeLabel: `多選勾選題`,
+        unit: `3-1`,
+        topic: `臺灣經濟發展的女力展現`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `民國五十、六十年代，許多女性進入加工出口區工廠工作，為當時女性生活帶來哪些重要的改變？（複選）`,
+        options: [
+          `能賺取穩定收入貼補家用，並存下自己的積蓄`,
+          `工廠生產線一天三班待命，可藉由加班增加收入`,
+          `有能力購買衣服，或報名夜間部學校在職進修提升能力`,
+          `必須將工廠製作好的鳳梨罐頭全部留在家裡自己吃`
+        ],
+        answerIndices: [0, 1, 2],
+        explain: `早期女性多從事家務或農務，加工出口區創造就業機會讓女性能賺取薪水貼補家用、存錢、買衣服及就讀夜間部進修；鳳梨罐頭主要是外銷賺取外匯。`
+      },
+
+      /* --- 歷史／事件排序題 (4題) --- */
+      {
+        id: `q27`,
+        type: `order`,
+        typeLabel: `歷史／事件排序題`,
+        unit: `3-1`,
+        topic: `土地改革過程`,
+        diff: `易`,
+        fromPdf: false,
+        stem: `請將戰後「土地改革的三個實施步驟」由先到後正確排列（最先發生的排最上方）：`,
+        correctOrder: [
+          `三七五減租（限制農民最多繳 37.5% 收成給地主）`,
+          `公地放領（開放部分公有土地讓農民分期購買）`,
+          `耕者有其田（徵收地主部分土地轉賣給農民）`
+        ],
+        explain: `政府先以「三七五減租」減輕租金，再透過「公地放領」賣公地給農民，最後實施「耕者有其田」徵收地主部分土地讓更多農民擁有自己的田地。`
+      },
+      {
+        id: `q28`,
+        type: `order`,
+        typeLabel: `歷史／事件排序題`,
+        unit: `3-1`,
+        topic: `公共建設與交通演進`,
+        diff: `中`,
+        fromPdf: false,
+        stem: `請將「國道 1 號（中山高速公路）收費方式的演變」由早到晚正確排列：`,
+        correctOrder: [
+          `民國 67 年全線通車，沿途設人工收費站以回數票或現金繳費`,
+          `民國九十年代，收費方式採人工及電子並行`,
+          `民國 102 年底，拆除收費站改設 ETC 門架進行電子計程收費`
+        ],
+        explain: `中山高速公路收費經歷「純人工收費（民國67年）→人工與電子並行（民國九十年代）→全面 ETC 電子計程收費（民國102年底）」三個階段。`
+      },
+      {
+        id: `q29`,
+        type: `order`,
+        typeLabel: `歷史／事件排序題`,
+        unit: `3-2`,
+        topic: `臺灣經濟轉型脈絡`,
+        diff: `難`,
+        fromPdf: false,
+        stem: `請將「臺灣戰後各時期的代表性經濟建設」由早到晚正確排列：`,
+        correctOrder: [
+          `推動土地改革並發展紡織、食品加工等民生工業`,
+          `民國 55 年起設立加工出口區，拓展成衣與電鍋等外銷市場`,
+          `民國六十年代因應能源危機推動十大建設與重工業`,
+          `設立新竹科學園區並發展專業代工與自有品牌，邁向科技島`
+        ],
+        explain: `戰後經濟脈絡依序為：民國三十至四十年代（土地改革與民生工業）→五十年代起（加工出口區）→六十年代（十大建設重工業）→七十年代前後起（科學園區與高科技產業）。`
+      },
+      {
+        id: `q30`,
+        type: `order`,
+        typeLabel: `歷史／事件排序題`,
+        unit: `4-1`,
+        topic: `工業化的發展縮影`,
+        diff: `難`,
+        fromPdf: false,
+        stem: `臺北市南港區是臺灣轉型為工業社會的縮影，請將南港區的發展歷程由早到晚正確排列：`,
+        correctOrder: [
+          `早期當地多為農田，居民主要從事農業`,
+          `日治時期開始出現瓶蓋、磚瓦、輪胎等工廠`,
+          `民國 45 年政府在南港設立工業區，肥料與金屬加工廠進駐`,
+          `民國七十年代，南港區的工廠數量已超過七百間`
+        ],
+        explain: `南港區從早期農田景觀，在日治時期出現初步工廠，接著民國 45 年政府設立南港工業區，至民國七十年代工廠已突破七百間。`
+      }
+    ];
+
+    /* ==================== 2. 狀態管理 (notebookAppApi) ==================== */
+    const DEFAULT_STATE = {
+      completedChapters: [],
+      wrongBookIds: [],
+      scoreHistory: []
+    };
+
+    let appState = {
+      completedChapters: [],
+      wrongBookIds: [],
+      scoreHistory: []
+    };
+
+    let epzChartInstance = null;
+    let urbanChartInstance = null;
+    let currentEpzFilter = `all`;
+
+    // Overview timeline state
+    let tlSortOrder = [];
+
+    // Active quiz session state
+    let quizSession = {
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      modeLabel: `綜合測驗`
+    };
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if host rejects
+        }
+      }
+    }
+
+    async function loadInitialState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              completedChapters: Array.isArray(loaded.completedChapters) ? loaded.completedChapters : [],
+              wrongBookIds: Array.isArray(loaded.wrongBookIds) ? loaded.wrongBookIds : [],
+              scoreHistory: Array.isArray(loaded.scoreHistory) ? loaded.scoreHistory : []
+            };
+          }
+        } catch (err) {
+          appState = { ...DEFAULT_STATE };
+        }
+      }
+    }
+
+    /* ==================== 3. 導覽與章節進度 ==================== */
+    function switchPage(pageId) {
+      const sections = document.querySelectorAll(`.page-section`);
+      sections.forEach(sec => sec.classList.remove(`active`));
+
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add(`active`);
+
+      const navBtns = document.querySelectorAll(`.nav-pill`);
+      navBtns.forEach(btn => btn.classList.remove(`active`));
+
+      const activeBtn = document.getElementById(`nav-${pageId}`);
+      if (activeBtn) activeBtn.classList.add(`active`);
+
+      if (pageId === `c31`) {
+        setTimeout(renderEpzChart, 50);
+      } else if (pageId === `c41`) {
+        setTimeout(renderUrbanChart, 50);
+      } else if (pageId === `quiz`) {
+        renderWrongBook();
+        renderScoreHistory();
+      }
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function toggleChapterDone(chapId) {
+      const idx = appState.completedChapters.indexOf(chapId);
+      if (idx === -1) {
+        appState.completedChapters.push(chapId);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      updateChapterProgressUI();
+      persistAppState();
+    }
+
+    function updateChapterProgressUI() {
+      const chapters = [`c31`, `c32`, `c41`, `c42`, `c43`];
+      let doneCount = 0;
+
+      chapters.forEach(id => {
+        const isDone = appState.completedChapters.includes(id);
+        if (isDone) doneCount++;
+
+        const badge = document.getElementById(`badge-${id}`);
+        if (badge) {
+          badge.textContent = isDone ? `已完成` : `未完成`;
+        }
+        const ovTag = document.getElementById(`ov-tag-${id}`);
+        if (ovTag) {
+          ovTag.textContent = isDone ? `已掌握 ✓` : `待複習`;
+          ovTag.className = isDone ? `tag tag-diff-easy` : `tag`;
+        }
+        const doneBtn = document.getElementById(`done-btn-${id}`);
+        if (doneBtn) {
+          doneBtn.textContent = isDone ? `✓ 已標記為複習完成（點擊取消）` : `標記為已複習`;
+          doneBtn.className = isDone ? `btn btn-secondary` : `btn btn-primary`;
+        }
+      });
+
+      const kpiChap = document.getElementById(`kpi-chapters`);
+      if (kpiChap) kpiChap.textContent = `${doneCount} / 5`;
+
+      const kpiChapBar = document.getElementById(`kpi-chapters-bar`);
+      if (kpiChapBar) kpiChapBar.style.width = `${(doneCount / 5) * 100}%`;
+
+      updateGlobalKpis();
+    }
+
+    function updateGlobalKpis() {
+      const wrongCount = appState.wrongBookIds.length;
+      const kpiWrong = document.getElementById(`kpi-wrong-count`);
+      if (kpiWrong) kpiWrong.textContent = `${wrongCount} 題`;
+
+      const wbBtnCount = document.getElementById(`wrongbook-btn-count`);
+      if (wbBtnCount) wbBtnCount.textContent = String(wrongCount);
+
+      const bestScoreEl = document.getElementById(`kpi-best-score`);
+      const bestBarEl = document.getElementById(`kpi-best-bar`);
+      const attemptsTextEl = document.getElementById(`kpi-attempts-text`);
+
+      if (appState.scoreHistory.length > 0) {
+        const scores = appState.scoreHistory.map(r => r.score);
+        const best = Math.max(...scores);
+        const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+        if (bestScoreEl) bestScoreEl.textContent = `${best} 分`;
+        if (bestBarEl) bestBarEl.style.width = `${best}%`;
+        if (attemptsTextEl) attemptsTextEl.textContent = `已完成 ${appState.scoreHistory.length} 次測驗・平均 ${avg} 分`;
+      } else {
+        if (bestScoreEl) bestScoreEl.textContent = `—`;
+        if (bestBarEl) bestBarEl.style.width = `0%`;
+        if (attemptsTextEl) attemptsTextEl.textContent = `尚未進行測驗，快到「全功能刷題系統」挑戰！`;
+      }
+    }
+
+    /* ==================== 4. 互動元件 (Accordion / 時間軸 / 滑桿 / 篩選 / 圖表) ==================== */
+    function toggleAccordion(btn) {
+      if (!btn || !btn.parentElement) return;
+      btn.parentElement.classList.toggle(`open`);
+    }
+
+    function renderOverviewTimeline() {
+      const track = document.getElementById(`tl-nodes`);
+      if (!track) return;
+      track.innerHTML = TIMELINE_EVENTS.map((ev, idx) => `
+        <button type="button" class="timeline-node ${idx === 0 ? `active` : ``}" id="tl-node-${ev.id}" onclick="selectTimelineEvent('${ev.id}')">
+          <span class="badge">${ev.year}</span>
+          <strong>${ev.title}</strong>
+        </button>
+      `).join(``);
+      selectTimelineEvent(TIMELINE_EVENTS[0].id);
+    }
+
+    function selectTimelineEvent(id) {
+      const ev = TIMELINE_EVENTS.find(item => item.id === id);
+      if (!ev) return;
+      document.querySelectorAll(`.timeline-node`).forEach(n => n.classList.remove(`active`));
+      const activeNode = document.getElementById(`tl-node-${id}`);
+      if (activeNode) activeNode.classList.add(`active`);
+      const box = document.getElementById(`tl-detail-box`);
+      if (box) {
+        box.innerHTML = `<strong>${ev.year}｜${ev.title}：</strong>${ev.summary}`;
+      }
+    }
+
+    function setTimelineMode(mode) {
+      const exploreView = document.getElementById(`tl-explore-view`);
+      const sortView = document.getElementById(`tl-sort-view`);
+      const btnExplore = document.getElementById(`tl-mode-explore`);
+      const btnSort = document.getElementById(`tl-mode-sort`);
+
+      if (mode === `explore`) {
+        if (exploreView) exploreView.style.display = `block`;
+        if (sortView) sortView.style.display = `none`;
+        if (btnExplore) btnExplore.classList.add(`active`);
+        if (btnSort) btnSort.classList.remove(`active`);
+      } else {
+        if (exploreView) exploreView.style.display = `none`;
+        if (sortView) sortView.style.display = `block`;
+        if (btnExplore) btnExplore.classList.remove(`active`);
+        if (btnSort) btnSort.classList.add(`active`);
+        if (tlSortOrder.length === 0) shuffleOverviewTimelineSort();
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function shuffleOverviewTimelineSort() {
+      tlSortOrder = shuffleArray(TIMELINE_EVENTS);
+      const fb = document.getElementById(`tl-sort-feedback`);
+      if (fb) fb.classList.remove(`show`);
+      renderOverviewTimelineSortList(false);
+    }
+
+    function moveOverviewSortItem(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= tlSortOrder.length) return;
+      const tmp = tlSortOrder[idx];
+      tlSortOrder[idx] = tlSortOrder[target];
+      tlSortOrder[target] = tmp;
+      const fb = document.getElementById(`tl-sort-feedback`);
+      if (fb) fb.classList.remove(`show`);
+      renderOverviewTimelineSortList(false);
+    }
+
+    function renderOverviewTimelineSortList(showCheck) {
+      const list = document.getElementById(`tl-sort-list`);
+      if (!list) return;
+      list.innerHTML = tlSortOrder.map((ev, idx) => {
+        let cls = `sort-item`;
+        if (showCheck) {
+          cls += ev.order === idx + 1 ? ` correct-pos` : ` wrong-pos`;
+        }
+        return `
+          <div class="${cls}">
+            <div>
+              <span class="badge">第 ${idx + 1} 順位</span>
+              <strong style="margin-left: var(--space-sm);">${ev.title}</strong>
+              ${showCheck ? `<span style="margin-left: var(--space-sm); color: var(--on-surface-variant);">(${ev.year})</span>` : ``}
+            </div>
+            <div class="sort-controls">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveOverviewSortItem(${idx}, -1)" ${idx === 0 ? `disabled` : ``} aria-label="向上移動">↑</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveOverviewSortItem(${idx}, 1)" ${idx === tlSortOrder.length - 1 ? `disabled` : ``} aria-label="向下移動">↓</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function checkOverviewTimelineSort() {
+      renderOverviewTimelineSortList(true);
+      const correctCount = tlSortOrder.filter((ev, idx) => ev.order === idx + 1).length;
+      const fb = document.getElementById(`tl-sort-feedback`);
+      if (!fb) return;
+      fb.classList.add(`show`);
+      if (correctCount === tlSortOrder.length) {
+        fb.className = `inline-feedback show success`;
+        fb.textContent = `太棒了！全部 6 個歷史事件時間順序完全正確！`;
+      } else {
+        fb.className = `inline-feedback show warning`;
+        fb.textContent = `目前有 ${correctCount} / ${tlSortOrder.length} 個位置正確，綠色代表正確、紅色代表需要再調整順序喔！`;
+      }
+    }
+
+    /* 3-1 稻穀租金雙向滑桿 */
+    function syncHarvestFromSlider(val) {
+      const num = document.getElementById(`input-harvest`);
+      if (num) num.value = val;
+      updateHarvestComparison(val);
+    }
+    function syncHarvestFromNumber(val) {
+      let clamped = Number(val);
+      if (Number.isNaN(clamped)) clamped = 1000;
+      clamped = Math.max(500, Math.min(3000, clamped));
+      const slider = document.getElementById(`slider-harvest`);
+      if (slider) slider.value = String(clamped);
+      updateHarvestComparison(clamped);
+    }
+    function updateHarvestComparison(rawVal) {
+      const total = Math.max(500, Math.min(3000, Number(rawVal) || 1000));
+      const label = document.getElementById(`harvest-val-label`);
+      if (label) label.textContent = `${total} 公斤`;
+
+      const beforeRent = Math.round(total * 0.6);
+      const beforeKeep = total - beforeRent;
+      const reduceMaxRent = Math.round(total * 0.375);
+      const reduceKeep = total - reduceMaxRent;
+      const ownKeep = total;
+
+      const box = document.getElementById(`harvest-comparison`);
+      if (!box) return;
+      box.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap: var(--space-sm);">
+          <div>
+            <strong>改革前（約繳 60% 租金）：</strong>繳給地主 ${beforeRent} 公斤 → 農民只剩 <strong>${beforeKeep} 公斤</strong>
+            <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" style="width:${(beforeKeep/total)*100}%; background: var(--data-context);"></div></div>
+          </div>
+          <div>
+            <strong>三七五減租（最多繳 37.5%）：</strong>最多繳 ${reduceMaxRent} 公斤 → 農民保留 <strong>${reduceKeep} 公斤</strong>
+            <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" style="width:${(reduceKeep/total)*100}%;"></div></div>
+          </div>
+          <div>
+            <strong>耕者有其田（成為自耕農）：</strong>無須繳地租 → 農民實得 <strong>${ownKeep} 公斤（100%）</strong>
+            <div class="progress-track" style="margin-top:4px;"><div class="progress-fill pink" style="width:100%;"></div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* 3-1 加工出口區 Chart.js */
+    function setEpzFilter(mode) {
+      currentEpzFilter = mode;
+      [`all`, `female`, `male`].forEach(m => {
+        const b = document.getElementById(`epz-filter-${m}`);
+        if (b) b.classList.toggle(`active`, m === mode);
+      });
+      renderEpzChart();
+    }
+
+    function renderEpzChart() {
+      const canvas = document.getElementById(`chart-epz`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (epzChartInstance) {
+        epzChartInstance.destroy();
+      }
+      const cPink = getCssToken(`--data-1`);
+      const cSky = getCssToken(`--data-3`);
+      const cInk = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      const datasets = [];
+      if (currentEpzFilter === `all` || currentEpzFilter === `female`) {
+        datasets.push({
+          label: `女性員工 (人)`,
+          data: EPZ_DATA.female,
+          backgroundColor: cPink,
+          borderRadius: 12,
+          borderSkipped: false
+        });
+      }
+      if (currentEpzFilter === `all` || currentEpzFilter === `male`) {
+        datasets.push({
+          label: `男性員工 (人)`,
+          data: EPZ_DATA.male,
+          backgroundColor: cSky,
+          borderRadius: 12,
+          borderSkipped: false
+        });
+      }
+
+      epzChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: EPZ_DATA.years,
+          datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: cInk, font: { weight: `700` } }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { weight: `700` } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: cGrid },
+              ticks: { color: cInk }
+            }
+          }
+        }
+      });
+    }
+
+    /* 3-2 智慧科技情境切換 */
+    function setTechScenario(type) {
+      const btnHome = document.getElementById(`tech-btn-home`);
+      const btnMed = document.getElementById(`tech-btn-med`);
+      if (btnHome) btnHome.classList.toggle(`active`, type === `home`);
+      if (btnMed) btnMed.classList.toggle(`active`, type === `med`);
+
+      const box = document.getElementById(`tech-scenario-output`);
+      if (!box) return;
+      if (type === `home`) {
+        box.innerHTML = `
+          <div class="info-well">
+            <span class="badge">生活便利面向</span>
+            <h4 class="card-title" style="margin-top: var(--space-sm);">智慧家庭遠端操控</h4>
+            <p>透過網路連線、語音或手機程式即可控制家中智慧家電，還能隨時監控家庭環境與家人安全。</p>
+          </div>
+          <div class="info-well">
+            <span class="tag tag-diff-hard">必須注意的風險與防範</span>
+            <h4 class="card-title" style="margin-top: var(--space-sm);">防範隱私外洩與駭客</h4>
+            <p>連網家電仍要小心<strong>個人資訊外洩或遭駭客窺探隱私</strong>，不可過度依賴且應定期更新密碼與做好防範。</p>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="info-well">
+            <span class="badge">生活便利面向</span>
+            <h4 class="card-title" style="margin-top: var(--space-sm);">智慧醫療精準輔助</h4>
+            <p>整合數據科技與人工智慧（AI）技術，例如「全自動血清分析儀」，加速醫師診斷決策與治療。</p>
+          </div>
+          <div class="info-well">
+            <span class="tag tag-diff-hard">效益與謹慎把關</span>
+            <h4 class="card-title" style="margin-top: var(--space-sm);">降低人為錯誤・不能完全取代專業</h4>
+            <p>AI 雖然能降低人為錯誤風險、提升醫療效能，但仍須由專業醫師謹慎評估把關並保護病患醫療隱私。</p>
+          </div>
+        `;
+      }
+    }
+
+    /* 4-1 城鄉人口比例 Chart.js + 課題篩選 */
+    function renderUrbanChart() {
+      const canvas = document.getElementById(`chart-urban-ratio`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (urbanChartInstance) {
+        urbanChartInstance.destroy();
+      }
+      const cPink = getCssToken(`--data-1`);
+      const cGrape = getCssToken(`--data-2`);
+      const cInk = getCssToken(`--on-surface-variant`);
+
+      urbanChartInstance = new Chart(canvas, {
+        type: `doughnut`,
+        data: {
+          labels: [`居住在都市人口（近 80%）`, `居住在非都市／鄉村（約 20%）`],
+          datasets: [{
+            data: [80, 20],
+            backgroundColor: [cPink, cGrape],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: `62%`,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: cInk, font: { weight: `700` } }
+            }
+          }
+        }
+      });
+    }
+
+    function setUrbanFilter(cat) {
+      [`all`, `urban`, `rural`, `solution`].forEach(c => {
+        const b = document.getElementById(`c41-filter-${c}`);
+        if (b) b.classList.toggle(`active`, c === cat);
+      });
+      const container = document.getElementById(`urban-cards-container`);
+      if (!container) return;
+      const items = cat === `all` ? URBAN_ITEMS : URBAN_ITEMS.filter(it => it.cat === cat);
+      container.innerHTML = items.map(it => `
+        <div class="card">
+          <span class="badge" style="width: fit-content;">${it.badge}</span>
+          <h4 class="card-title">${it.title}</h4>
+          <p class="subtitle">${it.desc}</p>
+        </div>
+      `).join(``);
+    }
+
+    /* 4-2 & 4-3 互動細節 */
+    function selectLifeZone(key) {
+      const box = document.getElementById(`lifezone-detail`);
+      if (box && LIFE_ZONE_INFO[key]) {
+        box.innerHTML = LIFE_ZONE_INFO[key];
+      }
+    }
+
+    function selectReefBio(key) {
+      const box = document.getElementById(`reef-bio-detail`);
+      if (box && REEF_BIO_INFO[key]) {
+        box.innerHTML = REEF_BIO_INFO[key];
+      }
+    }
+
+    /* ==================== 5. 全功能刷題系統 ==================== */
+    function showQuizSubView(viewName) {
+      const views = [`setup`, `active`, `result`, `wrongbook`, `history`];
+      views.forEach(v => {
+        const el = document.getElementById(`quiz-view-${v}`);
+        if (el) el.style.display = v === viewName ? (v === `active` || v === `result` ? `flex` : `block`) : `none`;
+      });
+      if (viewName === `wrongbook`) renderWrongBook();
+      if (viewName === `history`) renderScoreHistory();
+    }
+
+    function prepareQuizItem(q) {
+      const cloned = JSON.parse(JSON.stringify(q));
+      if (cloned.type === `mc`) {
+        const indexed = cloned.options.map((text, idx) => ({ text, isCorrect: idx === cloned.answerIndex }));
+        const shuffled = shuffleArray(indexed);
+        cloned.shuffledOptions = shuffled.map(item => item.text);
+        cloned.shuffledAnswerIndex = shuffled.findIndex(item => item.isCorrect);
+      } else if (cloned.type === `multi`) {
+        const indexed = cloned.options.map((text, idx) => ({ text, isCorrect: cloned.answerIndices.includes(idx) }));
+        const shuffled = shuffleArray(indexed);
+        cloned.shuffledOptions = shuffled.map(item => item.text);
+        cloned.shuffledAnswerIndices = shuffled.reduce((acc, item, idx) => {
+          if (item.isCorrect) acc.push(idx);
+          return acc;
+        }, []);
+      } else if (cloned.type === `order`) {
+        let shuffled = shuffleArray(cloned.correctOrder);
+        if (shuffled.every((t, i) => t === cloned.correctOrder[i]) && shuffled.length > 1) {
+          const tmp = shuffled[0];
+          shuffled[0] = shuffled[1];
+          shuffled[1] = tmp;
+        }
+        cloned.initialOrder = shuffled;
+      }
+      return cloned;
+    }
+
+    function startNewQuiz() {
+      const countSel = document.getElementById(`quiz-count`);
+      const typeSel = document.getElementById(`quiz-type`);
+      const unitSel = document.getElementById(`quiz-unit`);
+      const diffSel = document.getElementById(`quiz-diff`);
+      const msgBox = document.getElementById(`quiz-setup-msg`);
+
+      const countVal = countSel ? countSel.value : `10`;
+      const typeVal = typeSel ? typeSel.value : `all`;
+      const unitVal = unitSel ? unitSel.value : `all`;
+      const diffVal = diffSel ? diffSel.value : `all`;
+
+      let pool = QUESTION_BANK.filter(q => {
+        if (typeVal !== `all` && q.type !== typeVal) return false;
+        if (unitVal !== `all` && q.unit !== unitVal) return false;
+        if (diffVal !== `all` && q.diff !== diffVal) return false;
+        return true;
+      });
+
+      if (pool.length === 0) {
+        if (msgBox) {
+          msgBox.className = `inline-feedback show warning`;
+          msgBox.textContent = `目前的篩選條件組合沒有符合的題目，請放寬「題型、單元或難易度」後再試！`;
+        }
+        return;
+      }
+      if (msgBox) msgBox.classList.remove(`show`);
+
+      pool = shuffleArray(pool);
+      const targetCount = countVal === `all` ? pool.length : Math.min(Number(countVal), pool.length);
+      const selected = pool.slice(0, targetCount).map(prepareQuizItem);
+
+      const initialAnswers = {};
+      selected.forEach(q => {
+        if (q.type === `order`) {
+          initialAnswers[q.id] = [...q.initialOrder];
+        }
+      });
+
+      quizSession = {
+        questions: selected,
+        currentIndex: 0,
+        answers: initialAnswers,
+        modeLabel: `${unitVal === `all` ? `全範圍` : `單元 ${unitVal}`}・${targetCount} 題`
+      };
+
+      showQuizSubView(`active`);
+      renderActiveQuestion();
+    }
+
+    function startWrongQuestionsQuiz() {
+      const msgBox = document.getElementById(`quiz-setup-msg`);
+      if (appState.wrongBookIds.length === 0) {
+        if (msgBox) {
+          msgBox.className = `inline-feedback show success`;
+          msgBox.textContent = `太棒了！你的錯題複習本目前是空的，沒有待複習的錯題！`;
+        }
+        showQuizSubView(`setup`);
+        return;
+      }
+      if (msgBox) msgBox.classList.remove(`show`);
+
+      const pool = shuffleArray(QUESTION_BANK.filter(q => appState.wrongBookIds.includes(q.id))).map(prepareQuizItem);
+      const initialAnswers = {};
+      pool.forEach(q => {
+        if (q.type === `order`) initialAnswers[q.id] = [...q.initialOrder];
+      });
+
+      quizSession = {
+        questions: pool,
+        currentIndex: 0,
+        answers: initialAnswers,
+        modeLabel: `錯題專攻（${pool.length} 題）`
+      };
+
+      showQuizSubView(`active`);
+      renderActiveQuestion();
+    }
+
+    function getDiffBadgeClass(diff) {
+      if (diff === `易`) return `tag tag-diff-easy`;
+      if (diff === `中`) return `tag tag-diff-mid`;
+      return `tag tag-diff-hard`;
+    }
+
+    function renderActiveQuestion() {
+      const q = quizSession.questions[quizSession.currentIndex];
+      if (!q) return;
+
+      const total = quizSession.questions.length;
+      const idx = quizSession.currentIndex;
+
+      const progText = document.getElementById(`active-q-progress-text`);
+      if (progText) progText.textContent = `第 ${idx + 1} / ${total} 題`;
+
+      const progBar = document.getElementById(`active-q-progress-bar`);
+      if (progBar) progBar.style.width = `${((idx + 1) / total) * 100}%`;
+
+      const tagsBox = document.getElementById(`active-q-tags`);
+      if (tagsBox) {
+        tagsBox.innerHTML = `
+          <span class="badge">${q.typeLabel}</span>
+          <span class="tag">單元 ${q.unit}｜${q.topic}</span>
+          <span class="${getDiffBadgeClass(q.diff)}">難度：${q.diff}</span>
+          ${q.fromPdf ? `<span class="badge">期末考題庫精選</span>` : ``}
+        `;
+      }
+
+      const stemEl = document.getElementById(`active-q-stem`);
+      if (stemEl) stemEl.textContent = `${idx + 1}. ${q.stem}`;
+
+      const bodyEl = document.getElementById(`active-q-body`);
+      if (bodyEl) {
+        if (q.type === `tf`) {
+          const cur = quizSession.answers[q.id];
+          bodyEl.innerHTML = `
+            <div class="two-col-grid">
+              <button type="button" class="quiz-option ${cur === true ? `selected` : ``}" onclick="setQuizTfAnswer(true)">
+                <span class="option-marker">○</span>
+                <span>正確（是）</span>
+              </button>
+              <button type="button" class="quiz-option ${cur === false ? `selected` : ``}" onclick="setQuizTfAnswer(false)">
+                <span class="option-marker">✕</span>
+                <span>錯誤（非）</span>
+              </button>
+            </div>
+          `;
+        } else if (q.type === `mc`) {
+          const cur = quizSession.answers[q.id];
+          const nums = [`①`, `②`, `③`, `④`];
+          bodyEl.innerHTML = `<div class="quiz-option-list">` + q.shuffledOptions.map((opt, i) => `
+            <button type="button" class="quiz-option ${cur === i ? `selected` : ``}" onclick="setQuizMcAnswer(${i})">
+              <span class="option-marker">${nums[i] || i + 1}</span>
+              <span>${opt}</span>
+            </button>
+          `).join(``) + `</div>`;
+        } else if (q.type === `multi`) {
+          const curArr = Array.isArray(quizSession.answers[q.id]) ? quizSession.answers[q.id] : [];
+          bodyEl.innerHTML = `<p class="subtitle" style="margin-bottom: var(--space-sm);">本題為複選題，請勾選所有正確的選項：</p><div class="quiz-option-list">` + q.shuffledOptions.map((opt, i) => {
+            const isChecked = curArr.includes(i);
+            return `
+              <button type="button" class="quiz-option ${isChecked ? `selected` : ``}" onclick="toggleQuizMultiAnswer(${i})">
+                <span class="option-marker">${isChecked ? `✓` : ``}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join(``) + `</div>`;
+        } else if (q.type === `fill`) {
+          const curText = quizSession.answers[q.id] || ``;
+          bodyEl.innerHTML = `
+            <div class="control-group" style="max-width: 480px;">
+              <label class="control-label" for="quiz-fill-input">請輸入答案（或直接點選下方詞庫卡片填入）</label>
+              <input type="text" id="quiz-fill-input" class="input-pill" value="${curText.replace(/"/g, `&quot;`)}" placeholder="輸入課本專有名詞…" oninput="setQuizFillAnswer(this.value)">
+            </div>
+            <div style="margin-top: var(--space-md);">
+              <p class="kpi-label" style="margin-bottom: var(--space-xs);">詞庫小幫手（點選快速填入）：</p>
+              <div class="tag-row">
+                ${shuffleArray(q.hints).map(h => `<button type="button" class="btn btn-outline btn-sm" onclick="pickQuizFillHint('${h}')">${h}</button>`).join(``)}
+              </div>
+            </div>
+          `;
+        } else if (q.type === `order`) {
+          const curOrder = quizSession.answers[q.id] || [...q.initialOrder];
+          bodyEl.innerHTML = `
+            <p class="subtitle" style="margin-bottom: var(--space-sm);">請用「↑ / ↓」按鈕調整順序，將<strong>最早發生的事件排在最上方</strong>：</p>
+            <div class="sort-list">
+              ${curOrder.map((text, i) => `
+                <div class="sort-item">
+                  <div>
+                    <span class="badge">第 ${i + 1} 步</span>
+                    <strong style="margin-left: var(--space-sm);">${text}</strong>
+                  </div>
+                  <div class="sort-controls">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="moveQuizOrderItem(${i}, -1)" ${i === 0 ? `disabled` : ``} aria-label="上移">↑</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="moveQuizOrderItem(${i}, 1)" ${i === curOrder.length - 1 ? `disabled` : ``} aria-label="下移">↓</button>
+                  </div>
+                </div>
+              `).join(``)}
+            </div>
+          `;
+        }
+      }
+
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === total - 1;
+
+      const guard = document.getElementById(`quiz-submit-guard`);
+      if (guard) guard.classList.remove(`show`);
+      const finishBtn = document.getElementById(`btn-finish-quiz`);
+      if (finishBtn) {
+        finishBtn.dataset.armed = `false`;
+        finishBtn.textContent = `交卷並批改成績`;
+      }
+
+      renderQuizDots();
+    }
+
+    function renderQuizDots() {
+      const dotsEl = document.getElementById(`active-q-dots`);
+      if (!dotsEl) return;
+      dotsEl.innerHTML = quizSession.questions.map((q, i) => {
+        const answered = isQuestionAnswered(q);
+        let cls = `q-dot`;
+        if (i === quizSession.currentIndex) cls += ` current`;
+        else if (answered) cls += ` answered`;
+        return `<button type="button" class="${cls}" onclick="jumpToQuizQuestion(${i})">${i + 1}</button>`;
+      }).join(``);
+    }
+
+    function isQuestionAnswered(q) {
+      const val = quizSession.answers[q.id];
+      if (q.type === `tf`) return typeof val === `boolean`;
+      if (q.type === `mc`) return typeof val === `number`;
+      if (q.type === `multi`) return Array.isArray(val) && val.length > 0;
+      if (q.type === `fill`) return typeof val === `string` && val.trim().length > 0;
+      if (q.type === `order`) return Array.isArray(val) && val.length > 0;
+      return false;
+    }
+
+    function setQuizTfAnswer(val) {
+      const q = quizSession.questions[quizSession.currentIndex];
+      if (!q) return;
+      quizSession.answers[q.id] = val;
+      renderActiveQuestion();
+    }
+    function setQuizMcAnswer(optIdx) {
+      const q = quizSession.questions[quizSession.currentIndex];
+      if (!q) return;
+      quizSession.answers[q.id] = optIdx;
+      renderActiveQuestion();
+    }
+    function toggleQuizMultiAnswer(optIdx) {
+      const q = quizSession.questions[quizSession.currentIndex];
+      if (!q) return;
+      const cur = Array.isArray(quizSession.answers[q.id]) ? [...quizSession.answers[q.id]] : [];
+      const pos = cur.indexOf(optIdx);
+      if (pos === -1) cur.push(optIdx);
+      else cur.splice(pos, 1);
+      quizSession.answers[q.id] = cur;
+      renderActiveQuestion();
+    }
+    function setQuizFillAnswer(val) {
+      const q = quizSession.questions[quizSession.currentIndex];
+      if (!q) return;
+      quizSession.answers[q.id] = val;
+      renderQuizDots();
+    }
+    function pickQuizFillHint(text) {
+      const q = quizSession.questions[quizSession.currentIndex];
+      if (!q) return;
+      quizSession.answers[q.id] = text;
+      const inp = document.getElementById(`quiz-fill-input`);
+      if (inp) inp.value = text;
+      renderQuizDots();
+    }
+    function moveQuizOrderItem(idx, dir) {
+      const q = quizSession.questions[quizSession.currentIndex];
+      if (!q) return;
+      const arr = [...(quizSession.answers[q.id] || q.initialOrder)];
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      const tmp = arr[idx];
+      arr[idx] = arr[target];
+      arr[target] = tmp;
+      quizSession.answers[q.id] = arr;
+      renderActiveQuestion();
+    }
+
+    function navigateQuizQuestion(delta) {
+      const next = quizSession.currentIndex + delta;
+      if (next >= 0 && next < quizSession.questions.length) {
+        quizSession.currentIndex = next;
+        renderActiveQuestion();
+      }
+    }
+    function jumpToQuizQuestion(idx) {
+      if (idx >= 0 && idx < quizSession.questions.length) {
+        quizSession.currentIndex = idx;
+        renderActiveQuestion();
+      }
+    }
+
+    function evaluateQuestion(q) {
+      const ans = quizSession.answers[q.id];
+      if (q.type === `tf`) {
+        return {
+          correct: ans === q.answer,
+          userText: ans === true ? `正確（是）` : ans === false ? `錯誤（非）` : `未作答`,
+          correctText: q.answer ? `正確（是）` : `錯誤（非）`
+        };
+      }
+      if (q.type === `mc`) {
+        const userText = typeof ans === `number` ? q.shuffledOptions[ans] : `未作答`;
+        const correctText = q.shuffledOptions[q.shuffledAnswerIndex];
+        return {
+          correct: ans === q.shuffledAnswerIndex,
+          userText,
+          correctText
+        };
+      }
+      if (q.type === `multi`) {
+        const userSorted = Array.isArray(ans) ? [...ans].sort((a, b) => a - b) : [];
+        const targetSorted = [...q.shuffledAnswerIndices].sort((a, b) => a - b);
+        const isExact = userSorted.length === targetSorted.length && userSorted.every((v, i) => v === targetSorted[i]);
+        const userText = userSorted.length > 0 ? userSorted.map(i => q.shuffledOptions[i]).join(`、`) : `未作答`;
+        const correctText = targetSorted.map(i => q.shuffledOptions[i]).join(`、`);
+        return { correct: isExact, userText, correctText };
+      }
+      if (q.type === `fill`) {
+        const cleaned = (ans || ``).trim().replace(/\s+/g, ``);
+        const isOk = q.accepted.some(acc => acc.replace(/\s+/g, ``) === cleaned);
+        return {
+          correct: isOk,
+          userText: cleaned || `未作答`,
+          correctText: q.displayAnswer
+        };
+      }
+      if (q.type === `order`) {
+        const arr = Array.isArray(ans) ? ans : [];
+        const isOk = arr.length === q.correctOrder.length && arr.every((v, i) => v === q.correctOrder[i]);
+        return {
+          correct: isOk,
+          userText: arr.map((t, i) => `${i + 1}. ${t}`).join(` → `),
+          correctText: q.correctOrder.map((t, i) => `${i + 1}. ${t}`).join(` → `)
+        };
+      }
+      return { correct: false, userText: `未作答`, correctText: `` };
+    }
+
+    function finishCurrentQuiz(btn) {
+      const unansweredCount = quizSession.questions.filter(q => !isQuestionAnswered(q)).length;
+      const guard = document.getElementById(`quiz-submit-guard`);
+      if (unansweredCount > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `確定要直接交卷嗎？（尚有 ${unansweredCount} 題未答）`;
+        if (guard) {
+          guard.className = `inline-feedback show warning`;
+          guard.textContent = `提示：目前還有 ${unansweredCount} 題尚未作答，你可以補寫後交卷，或再按一次「確定要直接交卷」立即結算！`;
+        }
+        return;
+      }
+
+      let correctCount = 0;
+      const wrongDetails = [];
+      const topicStats = {};
+
+      quizSession.questions.forEach(q => {
+        const res = evaluateQuestion(q);
+        const key = `${q.unit} ${q.topic}`;
+        if (!topicStats[key]) topicStats[key] = { total: 0, ok: 0 };
+        topicStats[key].total++;
+
+        if (res.correct) {
+          correctCount++;
+          topicStats[key].ok++;
+          // Remove from wrongBook if answered right during practice
+          const wbIdx = appState.wrongBookIds.indexOf(q.id);
+          if (wbIdx !== -1) appState.wrongBookIds.splice(wbIdx, 1);
+        } else {
+          if (!appState.wrongBookIds.includes(q.id)) appState.wrongBookIds.push(q.id);
+          wrongDetails.push({ q, res });
+        }
+      });
+
+      const total = quizSession.questions.length;
+      const score = Math.round((correctCount / total) * 100);
+
+      // Save record
+      const now = new Date();
+      const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, `0`)}/${String(now.getDate()).padStart(2, `0`)} ${String(now.getHours()).padStart(2, `0`)}:${String(now.getMinutes()).padStart(2, `0`)}`;
+      appState.scoreHistory.unshift({
+        time: timeStr,
+        mode: quizSession.modeLabel,
+        total,
+        correct: correctCount,
+        score
+      });
+      if (appState.scoreHistory.length > 30) appState.scoreHistory.length = 30;
+
+      persistAppState();
+      updateGlobalKpis();
+
+      // Render Result View
+      const resScore = document.getElementById(`res-score`);
+      const resSum = document.getElementById(`res-summary-text`);
+      const resRankTitle = document.getElementById(`res-rank-title`);
+      const resRankAdv = document.getElementById(`res-rank-advice`);
+      if (resScore) resScore.textContent = `${score} 分`;
+      if (resSum) resSum.textContent = `總共 ${total} 題，答對 ${correctCount} 題，答錯 ${wrongDetails.length} 題`;
+
+      if (resRankTitle && resRankAdv) {
+        if (score >= 90) {
+          resRankTitle.textContent = `社會科達人！準備好迎戰期末考！`;
+          resRankAdv.textContent = `對戰後經濟與城鄉永續觀念掌握極佳，若有零星錯題再看過一次詳解即可滿分！`;
+        } else if (score >= 70) {
+          resRankTitle.textContent = `表現不錯！再補強幾個細節就完美！`;
+          resRankAdv.textContent = `大部分重點都熟悉了，建議把下方「錯題複習專區」看仔細並點擊重練錯題。`;
+        } else {
+          resRankTitle.textContent = `繼續加油！回到章節重點再看一次吧！`;
+          resRankAdv.textContent = `可以先點選頂部導覽列重溫錯誤的單元，再用「專攻錯題複習本」練熟！`;
+        }
+      }
+
+      const breakdownEl = document.getElementById(`res-breakdown-table`);
+      if (breakdownEl) {
+        const rows = Object.entries(topicStats).map(([k, v]) => {
+          const pct = Math.round((v.ok / v.total) * 100);
+          return `<tr><td>${k}</td><td>${v.ok} / ${v.total}</td><td><strong>${pct}%</strong></td></tr>`;
+        }).join(``);
+        breakdownEl.innerHTML = `<table><thead><tr><th>單元知識點</th><th>答對題數</th><th>正確率</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+
+      const wrongListEl = document.getElementById(`res-wrong-list`);
+      if (wrongListEl) {
+        if (wrongDetails.length === 0) {
+          wrongListEl.innerHTML = `<div class="info-well"><strong>太厲害了！全對滿分！</strong> 本次測驗沒有任何錯題。</div>`;
+        } else {
+          wrongListEl.innerHTML = wrongDetails.map(({ q, res }) => `
+            <div class="card" style="box-shadow: var(--shadow-pink);">
+              <div class="tag-row">
+                <span class="badge">${q.typeLabel}</span>
+                <span class="tag">單元 ${q.unit}｜${q.topic}</span>
+                <span class="${getDiffBadgeClass(q.diff)}">難度：${q.diff}</span>
+              </div>
+              <h4 class="card-title">${q.stem}</h4>
+              <div class="info-well" style="background: var(--error-bg);">
+                <strong>你的作答：</strong>${res.userText}
+              </div>
+              <div class="info-well" style="background: var(--positive-bg);">
+                <strong>正確答案：</strong>${res.correctText}
+              </div>
+              <div class="info-well">
+                <strong>詳細解析：</strong>${q.explain}
+              </div>
+            </div>
+          `).join(``);
+        }
+      }
+
+      showQuizSubView(`result`);
+    }
+
+    function renderWrongBook() {
+      const list = document.getElementById(`wrongbook-list`);
+      if (!list) return;
+      if (appState.wrongBookIds.length === 0) {
+        list.innerHTML = `<div class="info-well">目前錯題複習本為空！當你在測驗中答錯題目時，系統會自動收錄於此處並附上詳解。</div>`;
+        return;
+      }
+      const items = QUESTION_BANK.filter(q => appState.wrongBookIds.includes(q.id));
+      list.innerHTML = items.map(q => {
+        let ansStr = ``;
+        if (q.type === `tf`) ansStr = q.answer ? `正確（是）` : `錯誤（非）`;
+        else if (q.type === `mc`) ansStr = q.options[q.answerIndex];
+        else if (q.type === `fill`) ansStr = q.displayAnswer;
+        else if (q.type === `multi`) ansStr = q.answerIndices.map(i => q.options[i]).join(`、`);
+        else if (q.type === `order`) ansStr = q.correctOrder.map((t, i) => `${i + 1}. ${t}`).join(` → `);
+
+        return `
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>【${q.typeLabel}・單元 ${q.unit}・${q.diff}】${q.stem}</span>
+              <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true" width="18" height="18"></i>
+            </button>
+            <div class="accordion-body">
+              <p><strong>正確答案：</strong>${ansStr}</p>
+              <p><strong>詳細解析：</strong>${q.explain}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function clearWrongBook(btn) {
+      if (appState.wrongBookIds.length === 0) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清空`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `清空錯題本`;
+      }
+      appState.wrongBookIds = [];
+      persistAppState();
+      updateGlobalKpis();
+      renderWrongBook();
+    }
+
+    function renderScoreHistory() {
+      const wrap = document.getElementById(`history-table-wrap`);
+      if (!wrap) return;
+      if (appState.scoreHistory.length === 0) {
+        wrap.innerHTML = `<div class="info-well">尚無歷次測驗紀錄。完成一次測驗後，分數、範圍與日期將會自動記錄在這裡！</div>`;
+        return;
+      }
+      const rows = appState.scoreHistory.map(r => `
+        <tr>
+          <td>${r.time}</td>
+          <td>${r.mode}</td>
+          <td>${r.correct} / ${r.total}</td>
+          <td><strong>${r.score} 分</strong></td>
+        </tr>
+      `).join(``);
+      wrap.innerHTML = `<table><thead><tr><th>測驗時間</th><th>範圍與題數</th><th>答對題數</th><th>得分</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function resetScoreHistory(btn) {
+      if (appState.scoreHistory.length === 0) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清除`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `清除歷史紀錄`;
+      }
+      appState.scoreHistory = [];
+      persistAppState();
+      updateGlobalKpis();
+      renderScoreHistory();
+    }
+
+    function exportScoreHistory() {
+      const header = `測驗時間,範圍與題數,答對題數,總題數,得分\n`;
+      const body = appState.scoreHistory.map(r => `"${r.time}","${r.mode}",${r.correct},${r.total},${r.score}`).join(`\n`);
+      const csv = `\uFEFF` + header + body;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `alibuda_social_6a_scores.csv`
+        });
+      }
+    }
+
+    /* ==================== 6. 初始化 ==================== */
+    async function initApp() {
+      await loadInitialState();
+
+      renderOverviewTimeline();
+      updateHarvestComparison(1000);
+      setTechScenario(`home`);
+      setUrbanFilter(`all`);
+      updateChapterProgressUI();
+      renderWrongBook();
+      renderScoreHistory();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
